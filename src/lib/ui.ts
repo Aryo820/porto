@@ -1,5 +1,5 @@
 export type ButtonVariant = 'primary' | 'ghost' | 'lime' | 'outline-light'
-export type ButtonSize = 'md' | 'sm' | 'lg'
+export type ButtonSize = 'md' | 'sm' | 'lg' | 'modal'
 
 const buttonBase =
   'inline-flex items-center justify-center border-[1.5px] border-solid rounded-pill font-body font-bold leading-[1.1] whitespace-nowrap cursor-pointer [transition:translate_0.2s_var(--ease-snap),background-color_0.2s_ease,border-color_0.2s_ease,color_0.2s_ease,box-shadow_0.2s_ease] hover:-translate-y-0.5 active:translate-y-0 [&_svg]:shrink-0 [&_svg]:[transition:translate_0.2s_var(--ease-snap)]'
@@ -17,6 +17,7 @@ const buttonSizes: Record<ButtonSize, string> = {
   md: 'min-h-12 gap-[9px] px-[22px] text-[0.9375rem] max-[600px]:px-[19px]',
   sm: 'min-h-11 gap-[7px] px-4 text-[0.875rem] max-[600px]:px-[13px]',
   lg: 'min-h-[50px] gap-[9px] px-6 text-[0.9375rem] max-[600px]:px-[18px]',
+  modal: 'min-h-[46px] gap-[9px] px-[18px] text-[0.875rem]',
 }
 
 export function buttonClass(options: {
