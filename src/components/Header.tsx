@@ -161,7 +161,7 @@ export function Header() {
           <button
             ref={toggleRef}
             type="button"
-            className="hidden size-11 items-center justify-center rounded-circle bg-[rgba(14,31,26,0.06)] text-ink [transition:background-color_0.2s_ease,transform_0.2s_var(--ease-snap)] hover:bg-[rgba(14,31,26,0.11)] active:scale-95 max-[900px]:inline-flex"
+            className="hidden size-11 items-center justify-center rounded-circle bg-[rgba(14,31,26,0.06)] text-ink [transition:background-color_0.2s_ease,scale_0.2s_var(--ease-snap)] hover:bg-[rgba(14,31,26,0.11)] active:scale-95 max-[900px]:inline-flex"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Tutup menu navigasi' : 'Buka menu navigasi'}

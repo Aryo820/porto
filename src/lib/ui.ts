@@ -2,7 +2,7 @@ export type ButtonVariant = 'primary' | 'ghost' | 'lime' | 'outline-light'
 export type ButtonSize = 'md' | 'sm'
 
 const buttonBase =
-  'inline-flex items-center justify-center border-[1.5px] border-solid rounded-pill font-body font-bold leading-[1.1] whitespace-nowrap cursor-pointer [transition:transform_0.2s_var(--ease-snap),background-color_0.2s_ease,border-color_0.2s_ease,color_0.2s_ease,box-shadow_0.2s_ease] hover:-translate-y-0.5 active:translate-y-0 [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-200 [&_svg]:ease-snap'
+  'inline-flex items-center justify-center border-[1.5px] border-solid rounded-pill font-body font-bold leading-[1.1] whitespace-nowrap cursor-pointer [transition:translate_0.2s_var(--ease-snap),background-color_0.2s_ease,border-color_0.2s_ease,color_0.2s_ease,box-shadow_0.2s_ease] hover:-translate-y-0.5 active:translate-y-0 [&_svg]:shrink-0 [&_svg]:[transition:translate_0.2s_var(--ease-snap)]'
 
 const buttonVariants: Record<ButtonVariant, string> = {
   primary: 'border-transparent bg-cobalt text-white hover:bg-cobalt-deep',
@@ -29,7 +29,12 @@ export function buttonClass(options: {
 export type IconTone = 'cobalt' | 'lime' | 'ink'
 
 const iconTileBase =
-  'inline-flex items-center justify-center size-11 rounded-sm shrink-0'
+  'inline-flex items-center justify-center rounded-sm shrink-0'
+
+export const iconTileSizes = {
+  md: 'size-11',
+  skill: 'size-[46px] max-[600px]:size-[42px]',
+} as const
 
 const iconTileTones: Record<IconTone, string> = {
   cobalt: 'bg-cobalt-soft text-cobalt',
@@ -37,8 +42,11 @@ const iconTileTones: Record<IconTone, string> = {
   ink: 'bg-ink text-lime',
 }
 
-export function iconTileClass(tone: IconTone): string {
-  return `${iconTileBase} ${iconTileTones[tone]}`
+export function iconTileClass(
+  tone: IconTone,
+  size: keyof typeof iconTileSizes = 'md',
+): string {
+  return `${iconTileBase} ${iconTileSizes[size]} ${iconTileTones[tone]}`
 }
 
 export const container =

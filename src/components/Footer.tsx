@@ -39,7 +39,7 @@ export function Footer() {
           </nav>
 
           <a
-            className="inline-flex min-h-11 items-center gap-[7px] rounded-pill border border-white/[0.18] px-4 text-[0.8125rem] leading-none font-bold whitespace-nowrap text-white transition-[border-color,background-color,color] duration-200 [transition-timing-function:ease] hover:border-lime hover:bg-lime hover:text-ink max-[900px]:ml-auto [&_svg]:text-lime [&_svg]:transition-transform [&_svg]:duration-200 [&_svg]:ease-snap hover:[&_svg]:-translate-y-0.5 hover:[&_svg]:text-ink"
+            className="inline-flex min-h-11 items-center gap-[7px] rounded-pill border border-white/[0.18] px-4 text-[0.8125rem] leading-none font-bold whitespace-nowrap text-white transition-[border-color,background-color,color] duration-200 [transition-timing-function:ease] hover:border-lime hover:bg-lime hover:text-ink max-[900px]:ml-auto [&_svg]:text-lime [&_svg]:[transition:translate_0.2s_var(--ease-snap)] hover:[&_svg]:-translate-y-0.5 hover:[&_svg]:text-ink"
             href="#beranda"
           >
             <ArrowUp size={16} aria-hidden="true" />
