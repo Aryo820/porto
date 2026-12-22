@@ -2,7 +2,7 @@ export type ButtonVariant = 'primary' | 'ghost' | 'lime' | 'outline-light'
 export type ButtonSize = 'md' | 'sm'
 
 const buttonBase =
-  'inline-flex items-center justify-center gap-[9px] min-h-12 px-[22px] border-[1.5px] border-solid border-transparent rounded-pill font-body text-[0.9375rem] font-bold leading-[1.1] whitespace-nowrap cursor-pointer [transition:transform_0.2s_var(--ease-snap),background-color_0.2s_ease,border-color_0.2s_ease,color_0.2s_ease,box-shadow_0.2s_ease] hover:-translate-y-0.5 active:translate-y-0 [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-200 [&_svg]:ease-snap'
+  'inline-flex items-center justify-center border-[1.5px] border-solid border-transparent rounded-pill font-body font-bold leading-[1.1] whitespace-nowrap cursor-pointer [transition:transform_0.2s_var(--ease-snap),background-color_0.2s_ease,border-color_0.2s_ease,color_0.2s_ease,box-shadow_0.2s_ease] hover:-translate-y-0.5 active:translate-y-0 [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-200 [&_svg]:ease-snap'
 
 const buttonVariants: Record<ButtonVariant, string> = {
   primary: 'bg-cobalt text-white hover:bg-cobalt-deep',
@@ -14,8 +14,8 @@ const buttonVariants: Record<ButtonVariant, string> = {
 }
 
 const buttonSizes: Record<ButtonSize, string> = {
-  md: '',
-  sm: 'min-h-11 px-[17px] text-[0.875rem]',
+  md: 'min-h-12 gap-[9px] px-[22px] text-[0.9375rem] max-[600px]:px-[19px]',
+  sm: 'min-h-11 gap-[7px] px-4 text-[0.875rem] max-[600px]:px-[13px]',
 }
 
 export function buttonClass(options: {
