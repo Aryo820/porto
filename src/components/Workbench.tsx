@@ -154,7 +154,7 @@ export function Workbench() {
               type="button"
               role="tab"
               id={`wb-tab-${project.id}`}
-              className={`inline-flex min-h-[44px] items-center justify-center gap-[6px] rounded-[13px] px-[6px] font-body text-[0.8125rem] leading-none font-semibold whitespace-nowrap [transition:background-color_0.2s_ease,color_0.2s_ease,scale_0.2s_var(--ease-out)] focus-visible:outline-white active:scale-[0.98] max-[600px]:min-h-[46px] max-[600px]:text-[0.8125rem] max-[360px]:text-[0.75rem] min-[961px]:max-[1160px]:gap-0 min-[961px]:max-[1160px]:px-[4px] min-[961px]:max-[1160px]:text-[0.75rem] ${
+              className={`inline-flex min-h-[44px] items-center justify-center gap-[6px] rounded-[13px] px-[6px] font-body text-[0.8125rem] leading-none font-semibold whitespace-nowrap [transition:background-color_0.2s_ease,color_0.2s_ease,scale_0.2s_var(--ease-snap)] focus-visible:outline-white active:scale-[0.98] max-[600px]:min-h-[46px] max-[600px]:text-[0.8125rem] max-[360px]:text-[0.75rem] min-[961px]:max-[1160px]:gap-0 min-[961px]:max-[1160px]:px-[4px] min-[961px]:max-[1160px]:text-[0.75rem] ${
                 selected
                   ? 'bg-lime text-ink'
                   : 'text-[#e9edff] hover:bg-[rgba(255,255,255,0.11)] hover:text-white'

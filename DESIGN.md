@@ -14,16 +14,18 @@ Dokumen ini adalah sumber arah visual. `antislop` dipakai sebagai filter; warna,
 
 ## 2. Palet & Peran
 
-| Token | Nilai | Peran |
+Token di bawah didefinisikan di blok `@theme` pada `src/styles/tailwind.css` dan dipakai lewat utility Tailwind (`bg-paper`, `text-ink`, `bg-cobalt`, `text-lime`, dst.).
+
+| Token `@theme` | Nilai | Peran |
 |---|---|---|
-| `--paper` | `#F4F6F0` | Latar utama kertas |
-| `--paper-deep` | `#EAEEE4` | Latar section "Tentang" agar ritme bernapas |
-| `--ink` | `#0E1F1A` | Teks utama, section gelap, footer |
-| `--ink-soft` | `#43564F` | Teks paragraf sekunder |
-| `--ink-mute` | `#53645D` | Label meta kecil |
-| `--cobalt` | `#1F3BE0` | Aksi utama, aksen, panel kontak |
-| `--lime` | `#D8F36A` | Stabilo, status, highlight |
-| `--surface` | `#FFFFFF` | Kartu di atas kertas |
+| `--color-paper` | `#F4F6F0` | Latar utama kertas |
+| `--color-paper-deep` | `#EAEEE4` | Latar section "Tentang" agar ritme bernapas |
+| `--color-ink` | `#0E1F1A` | Teks utama, section gelap, footer |
+| `--color-ink-soft` | `#43564F` | Teks paragraf sekunder |
+| `--color-ink-mute` | `#53645D` | Label meta kecil |
+| `--color-cobalt` | `#1F3BE0` | Aksi utama, aksen, panel kontak |
+| `--color-lime` | `#D8F36A` | Stabilo, status, highlight |
+| `--color-surface` | `#FFFFFF` | Kartu di atas kertas |
 
 Pasangan kontras yang diverifikasi AA: `ink-soft` di `paper-deep` 6.65:1, `ink-mute` di `paper` 5.76:1, `cobalt` di `paper` 6.99:1, putih di `cobalt` 7.61:1, `lime` di `ink` 13.78:1, `on-dark-soft` di `ink` 9.76:1. Tidak ada teks di atas gradien.
 
@@ -37,8 +39,8 @@ Pasangan kontras yang diverifikasi AA: `ink-soft` di `paper-deep` 6.65:1, `ink-m
 ## 4. Aturan Teknik (Purpose-Gate)
 
 ### Tekstur & grid (R-07)
-- **Satu-satunya grid di latar halaman:** `.hero__bg` (68px) karena hero adalah "meja kerja" dan grid memandu mata ke workbench.
-- **Dot grid 18–20px** hanya di `.workbench::before`, `.project-card__art`, dan `.project-modal__visual`: bingkai ilustrasi proyek agar artwork terbaca sebagai mockup, bukan wallpaper.
+- **Satu-satunya grid di latar halaman:** latar grid hero (68px, utilitas di `Hero.tsx`) karena hero adalah "meja kerja" dan grid memandu mata ke workbench.
+- **Dot grid 18–20px** hanya di latar workbench (pseudo `before:`), bingkai artwork kartu proyek, dan visual modal proyek: bingkai ilustrasi proyek agar artwork terbaca sebagai mockup, bukan wallpaper.
 - Dihapus dari Tentang, Pengalaman, Kontak, dan Footer. Tidak ada cincin konsentris dekoratif di latar section.
 
 ### Ikon (R-04)
@@ -52,7 +54,7 @@ Pasangan kontras yang diverifikasi AA: `ink-soft` di `paper-deep` 6.65:1, `ink-m
 
 ### Badge & label (R-09)
 - Tidak ada pil eyebrow di atas heading section. Judul section berbicara sendiri.
-- Satu label konteks datar dipertahankan: teks mono `Pengalaman & sertifikasi` di atas judul puitis "Belajar terus, lalu dipraktikkan." (`.section-kicker`, tanpa pil, border, atau dot).
+- Satu label konteks datar dipertahankan: teks mono `Pengalaman & sertifikasi` di atas judul puitis "Belajar terus, lalu dipraktikkan." (helper `sectionKicker` di `src/lib/ui.ts`, tanpa pil, border, atau dot).
 - Pil yang tersisa hanya fungsional: tag teknologi, indeks proyek, tahun sertifikasi, periode, counter workbench, status ketersediaan, dan toast.
 
 ### Elevasi & bayangan (R-12, R-13)
@@ -64,10 +66,10 @@ Hanya tiga level, semuanya bayangan tinta netral (tanpa glow berwarna):
 | `--shadow-elev-2` | `0 4px 10px rgba(14,31,26,.06), 0 16px 36px rgba(14,31,26,.1)` | Terangkat/overlay: header saat scroll/menu, mobile menu, hover kartu proyek, copy toast, workbench hero |
 | `--shadow-elev-3` | `0 24px 64px rgba(4,12,30,.34)` | Hanya dialog modal studi kasus |
 
-- Tombol `.btn--primary` dan `.btn--lime` datar (tanpa bayangan berwarna).
+- Tombol varian `primary` dan `lime` (`buttonClass` di `src/lib/ui.ts`) datar (tanpa bayangan berwarna).
 - Kartu di section gelap (pengalaman) tanpa bayangan; kedalaman dari kontras warna dan border.
 - Glow tersisa hanya pada indikator status "Terbuka untuk peluang" (halo 4px) dan ring avatar hero; keduanya penanda status kecil, bukan dekorasi kartu.
-- Di dalam mockup workbench, bayangan internal dipangkas drastis; tersisa bayangan bingkai perangkat (`.phone`, `.browser`) dan kartu stack mengambang sebagai bagian ilustrasi.
+- Di dalam mockup workbench, bayangan internal dipangkas drastis; tersisa bayangan bingkai perangkat (phone & browser) dan kartu stack mengambang sebagai bagian ilustrasi.
 - Ilustrasi proyek di kartu dan modal memakai bingkai serta latar artwork sendiri tanpa drop-shadow.
 
 ### Radius (R-11)
@@ -105,7 +107,8 @@ Hanya tiga level, semuanya bayangan tinta netral (tanpa glow berwarna):
 
 ## 6. Peta File
 
-- `src/styles/base.css`: token warna, radius, elevasi, tipografi, tombol, tag, reduced motion.
-- `src/styles/hero.css`, `workbench.css`, `projects.css`, `about.css`, `experience.css`, `contact.css`, `header.css`, `footer.css`: komponen per bagian.
+- `src/styles/tailwind.css`: satu-satunya file CSS. Berisi `@import "tailwindcss"`, token `@theme` (warna, font, radius, elevasi, `--spacing-gutter`, `--spacing-section`, `--container-site`, `--text-h2`/`--text-h3`, `--ease-snap`, `--animate-*`), keyframes, dan `@layer base` (body, fokus, `[hidden]`, kursor tombol, reduced motion).
+- `src/components/*.tsx`: markup dan utility Tailwind langsung per section; tidak ada CSS per komponen.
+- `src/lib/ui.ts`: helper kelas bersama (`buttonClass`, `iconTileClass`, `container`, `section`, `tagClass`, `sectionHead`, `sectionHeadTitle`, `sectionHeadLead`, `sectionKicker`, dst.).
 - `src/components/SparkMark.tsx`: tanda sinar identitas; `BrandMark.tsx`: logo.
 - `src/data/portfolio.ts`: seluruh konten terstruktur dari CV.

@@ -21,7 +21,7 @@ export function Hero() {
       >
         <div className="relative z-[1] min-w-0 max-[960px]:max-w-[720px]">
           <div className="mb-[26px] flex flex-wrap items-center gap-x-3 gap-y-[10px] animate-[rise-in_0.7s_var(--ease-snap)_0.04s_both] max-[600px]:mb-[22px] max-[600px]:gap-[10px]">
-            <span className="size-12 shrink-0 overflow-hidden rounded-circle bg-white shadow-[0_0_0_2px_var(--surface),0_0_0_4px_rgba(31,59,224,0.22)]">
+            <span className="size-12 shrink-0 overflow-hidden rounded-circle bg-white shadow-[0_0_0_2px_var(--color-surface),0_0_0_4px_rgba(31,59,224,0.22)]">
               <img
                 className="size-full scale-[1.08] object-cover"
                 src={aryoPhoto}

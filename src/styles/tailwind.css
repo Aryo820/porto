@@ -1,6 +1,4 @@
 @import "tailwindcss";
-/* Legacy component CSS selama migrasi bertahap; dihapus setelah semua section pindah. */
-@import "./base.css" layer(components);
 
 @theme {
   --color-paper: #f4f6f0;
@@ -53,16 +51,6 @@
   --animate-backdrop-in: backdrop-in 0.28s ease both;
   --animate-menu-in: menu-in 0.24s var(--ease-snap);
   --animate-orbit-turn: orbit-turn 46s linear infinite;
-}
-
-@layer utilities {
-  /* Legacy `.container` di base.css harus menang atas utility `.container` bawaan Tailwind selama transisi. */
-  .container {
-    width: 100%;
-    max-width: calc(var(--container) + 2 * var(--gutter));
-    margin-inline: auto;
-    padding-inline: var(--gutter);
-  }
 }
 
 @keyframes rise-in {
@@ -203,7 +191,8 @@
 
     *,
     *::before,
-    *::after {
+    *::after,
+    ::backdrop {
       animation-duration: 0.001ms !important;
       animation-delay: 0ms !important;
       animation-iteration-count: 1 !important;
