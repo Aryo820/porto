@@ -2,7 +2,8 @@ import type { ProjectId } from '../data/portfolio'
 import { QrCells } from './QrPattern'
 
 const svgProps = {
-  className: 'project-art',
+  className:
+    'block h-full w-full font-body [transition:translate_0.5s_var(--ease-snap),scale_0.5s_var(--ease-snap)] group-hover:-translate-y-1 group-hover:scale-[1.025]',
   viewBox: '0 0 420 260',
   'aria-hidden': true,
   focusable: false,

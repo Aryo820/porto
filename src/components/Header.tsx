@@ -3,9 +3,27 @@ import { ArrowUpRight, Download, Mail, Menu, X } from 'lucide-react'
 import { BrandMark } from './BrandMark'
 import { GitHubIcon } from './GithubIcon'
 import { contact, navLinks } from '../data/portfolio'
-import '../styles/header.css'
+import { buttonClass } from '../lib/ui'
 
 const SECTION_IDS = ['beranda', 'proyek', 'tentang', 'pengalaman', 'kontak'] as const
+
+const shellBase =
+  'pointer-events-auto mx-auto flex min-h-[62px] w-full max-w-site items-center gap-[14px] rounded-pill border py-2 pr-[9px] pl-[15px] transition-[background-color,border-color,box-shadow] duration-[250ms] [transition-timing-function:ease] max-[600px]:min-h-[58px] max-[600px]:py-[6px] max-[600px]:pr-[7px] max-[600px]:pl-[14px]'
+const shellIdle =
+  'border-[rgba(14,31,26,0.08)] bg-[rgba(250,251,247,0.84)] shadow-elev-1 backdrop-blur-[18px] backdrop-saturate-[1.3]'
+const shellRaised =
+  'border-[rgba(14,31,26,0.12)] bg-[rgba(255,255,255,0.95)] shadow-elev-2 backdrop-blur-[18px] backdrop-saturate-[1.3]'
+
+const navLinkBase =
+  'inline-flex min-h-11 items-center rounded-pill px-[15px] text-[0.875rem] leading-none font-semibold transition-[background-color,color] duration-200 [transition-timing-function:ease]'
+const navLinkIdle =
+  'text-ink-soft hover:bg-[rgba(14,31,26,0.055)] hover:text-ink'
+const navLinkActive = 'bg-cobalt-soft text-cobalt'
+
+const mobileLinkBase =
+  'flex min-h-12 items-center justify-between rounded-sm px-[14px] text-base leading-[1.65] font-semibold transition-[background-color,color] duration-[180ms] [transition-timing-function:ease]'
+const mobileLinkIdle = 'text-ink hover:bg-[rgba(14,31,26,0.05)]'
+const mobileLinkActive = 'bg-cobalt-soft text-cobalt'
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false)
@@ -89,34 +107,38 @@ export function Header() {
   }, [open])
 
   const closeMenu = () => setOpen(false)
+  const raised = scrolled || open
 
   return (
     <header
       ref={headerRef}
-      className={`site-header${scrolled ? ' is-scrolled' : ''}${open ? ' is-open' : ''}`}
+      className="pointer-events-none fixed top-3 right-0 left-0 z-[100] px-gutter max-[600px]:top-[10px]"
     >
-      <div className="site-header__shell">
+      <div className={`${shellBase} ${raised ? shellRaised : shellIdle}`}>
         <a
-          className="brand"
+          className="inline-flex min-h-11 items-center gap-[10px] rounded-sm pr-2 font-display text-[1.1875rem] leading-none font-bold tracking-[-0.025em] whitespace-nowrap text-ink"
           href="#beranda"
           aria-label="Aryo Putranto, kembali ke beranda"
           onClick={closeMenu}
         >
-          <BrandMark className="brand__mark" />
-          <span className="brand__name">
-            <span className="brand__full">Aryo Putranto</span>
-            <span className="brand__short">Aryo</span>
+          <BrandMark className="size-8 shrink-0" />
+          <span className="max-[350px]:hidden">
+            <span className="max-[600px]:hidden">Aryo Putranto</span>
+            <span className="hidden max-[600px]:inline">Aryo</span>
           </span>
         </a>
 
-        <nav className="site-nav" aria-label="Navigasi utama">
+        <nav
+          className="mx-auto flex items-center gap-[2px] max-[900px]:hidden"
+          aria-label="Navigasi utama"
+        >
           {navLinks.map((link) => {
             const isActive = active === link.id
             return (
               <a
                 key={link.id}
                 href={`#${link.id}`}
-                className={`site-nav__link${isActive ? ' is-active' : ''}`}
+                className={`${navLinkBase} ${isActive ? navLinkActive : navLinkIdle}`}
                 aria-current={isActive ? 'location' : undefined}
               >
                 {link.label}
@@ -125,21 +147,21 @@ export function Header() {
           })}
         </nav>
 
-        <div className="site-header__actions">
+        <div className="ml-auto flex items-center gap-2">
           <a
-            className="btn btn--primary btn--sm header-cv"
+            className={buttonClass({ variant: 'primary', size: 'sm' })}
             href={contact.cvUrl}
             download={contact.cvFileName}
           >
             <Download size={16} aria-hidden="true" />
-            <span className="header-cv__full">Unduh CV</span>
-            <span className="header-cv__short">CV</span>
+            <span className="max-[600px]:hidden">Unduh CV</span>
+            <span className="hidden max-[600px]:inline">CV</span>
           </a>
 
           <button
             ref={toggleRef}
             type="button"
-            className="nav-toggle"
+            className="hidden size-11 items-center justify-center rounded-circle bg-[rgba(14,31,26,0.06)] text-ink [transition:background-color_0.2s_ease,scale_0.2s_var(--ease-snap)] hover:bg-[rgba(14,31,26,0.11)] active:scale-95 max-[900px]:inline-flex"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
@@ -155,21 +177,26 @@ export function Header() {
       </div>
 
       {open && (
-        <div id="mobile-menu" className="mobile-menu">
+        <div
+          id="mobile-menu"
+          className="pointer-events-auto animate-menu-in mx-auto mt-2 w-full max-w-site rounded-md border border-line bg-white p-[10px] shadow-elev-2"
+        >
           <nav aria-label="Navigasi mobile">
-            <ul className="mobile-menu__list">
+            <ul className="flex flex-col gap-[2px]">
               {navLinks.map((link, index) => {
                 const isActive = active === link.id
                 return (
                   <li key={link.id}>
                     <a
                       href={`#${link.id}`}
-                      className={`mobile-menu__link${isActive ? ' is-active' : ''}`}
+                      className={`${mobileLinkBase} ${isActive ? mobileLinkActive : mobileLinkIdle}`}
                       aria-current={isActive ? 'location' : undefined}
                       onClick={closeMenu}
                     >
                       <span>{link.label}</span>
-                      <span className="mobile-menu__index">
+                      <span
+                        className={`font-mono text-[0.72rem] font-medium ${isActive ? 'text-cobalt' : 'text-ink-mute'}`}
+                      >
                         {String(index + 1).padStart(2, '0')}
                       </span>
                     </a>
@@ -179,13 +206,16 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="mobile-menu__foot">
-            <a className="mobile-menu__contact" href={`mailto:${contact.email}`}>
+          <div className="mt-2 flex flex-col gap-[2px] border-t border-line pt-2">
+            <a
+              className="flex min-h-11 items-center gap-[9px] rounded-sm px-[14px] text-[0.8125rem] leading-[1.35] font-semibold text-ink-soft [overflow-wrap:anywhere] transition-[background-color,color] duration-[180ms] [transition-timing-function:ease] hover:bg-[rgba(14,31,26,0.05)] hover:text-ink [&_svg]:shrink-0"
+              href={`mailto:${contact.email}`}
+            >
               <Mail size={16} aria-hidden="true" />
               <span>{contact.email}</span>
             </a>
             <a
-              className="mobile-menu__contact"
+              className="flex min-h-11 items-center gap-[9px] rounded-sm px-[14px] text-[0.8125rem] leading-[1.35] font-semibold text-ink-soft [overflow-wrap:anywhere] transition-[background-color,color] duration-[180ms] [transition-timing-function:ease] hover:bg-[rgba(14,31,26,0.05)] hover:text-ink [&_svg]:shrink-0"
               href={contact.githubUrl}
               target="_blank"
               rel="noreferrer"
