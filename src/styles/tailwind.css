@@ -1,0 +1,213 @@
+@import "tailwindcss";
+/* Legacy component CSS selama migrasi bertahap; dihapus setelah semua section pindah. */
+@import "./base.css" layer(components);
+
+@theme {
+  --color-paper: #f4f6f0;
+  --color-paper-deep: #eaeee4;
+  --color-surface: #ffffff;
+  --color-ink: #0e1f1a;
+  --color-ink-soft: #43564f;
+  --color-ink-mute: #53645d;
+  --color-line: rgba(14, 31, 26, 0.12);
+  --color-line-strong: rgba(14, 31, 26, 0.22);
+  --color-cobalt: #1f3be0;
+  --color-cobalt-deep: #1830b8;
+  --color-cobalt-soft: #e7ecff;
+  --color-lime: #d8f36a;
+  --color-lime-soft: #eef9c2;
+  --color-on-dark: #f4f6f0;
+  --color-on-dark-soft: #b9c7c1;
+  --color-on-cobalt-soft: #e6eaff;
+  --color-sky: #dde9ff;
+  --color-peach: #ffe2cd;
+  --color-lavender: #e6e0ff;
+
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-xl: 40px;
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+
+  --shadow-elev-1: 0 1px 2px rgba(14, 31, 26, 0.04), 0 6px 16px rgba(14, 31, 26, 0.06);
+  --shadow-elev-2: 0 4px 10px rgba(14, 31, 26, 0.06), 0 16px 36px rgba(14, 31, 26, 0.1);
+  --shadow-elev-3: 0 24px 64px rgba(4, 12, 30, 0.34);
+
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --spacing-gutter: clamp(20px, 4vw, 32px);
+  --spacing-section: clamp(76px, 8.5vw, 116px);
+
+  --container-site: 1200px;
+
+  --text-h2: clamp(2.05rem, 3.8vw, 3.35rem);
+  --text-h3: clamp(1.35rem, 2vw, 1.75rem);
+
+  --animate-preview-in: preview-in 0.4s var(--ease-snap) both;
+  --animate-modal-in: modal-in 0.36s var(--ease-snap) both;
+  --animate-backdrop-in: backdrop-in 0.28s ease both;
+  --animate-menu-in: menu-in 0.24s var(--ease-snap);
+  --animate-orbit-turn: orbit-turn 46s linear infinite;
+}
+
+@layer utilities {
+  /* Legacy `.container` di base.css harus menang atas utility `.container` bawaan Tailwind selama transisi. */
+  .container {
+    width: 100%;
+    max-width: calc(var(--container) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes soft-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes preview-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes orbit-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    color-scheme: light;
+    font-synthesis: none;
+  }
+
+  body {
+    min-height: 100dvh;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: inherit;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-cobalt);
+    outline-offset: 3px;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-delay: 0ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
