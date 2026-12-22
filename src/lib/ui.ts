@@ -2,13 +2,13 @@ export type ButtonVariant = 'primary' | 'ghost' | 'lime' | 'outline-light'
 export type ButtonSize = 'md' | 'sm'
 
 const buttonBase =
-  'inline-flex items-center justify-center border-[1.5px] border-solid border-transparent rounded-pill font-body font-bold leading-[1.1] whitespace-nowrap cursor-pointer [transition:transform_0.2s_var(--ease-snap),background-color_0.2s_ease,border-color_0.2s_ease,color_0.2s_ease,box-shadow_0.2s_ease] hover:-translate-y-0.5 active:translate-y-0 [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-200 [&_svg]:ease-snap'
+  'inline-flex items-center justify-center border-[1.5px] border-solid rounded-pill font-body font-bold leading-[1.1] whitespace-nowrap cursor-pointer [transition:transform_0.2s_var(--ease-snap),background-color_0.2s_ease,border-color_0.2s_ease,color_0.2s_ease,box-shadow_0.2s_ease] hover:-translate-y-0.5 active:translate-y-0 [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-200 [&_svg]:ease-snap'
 
 const buttonVariants: Record<ButtonVariant, string> = {
-  primary: 'bg-cobalt text-white hover:bg-cobalt-deep',
+  primary: 'border-transparent bg-cobalt text-white hover:bg-cobalt-deep',
   ghost:
     'border-line-strong bg-white/[0.72] text-ink hover:border-ink hover:bg-surface',
-  lime: 'bg-lime text-ink hover:bg-[#e4f985]',
+  lime: 'border-transparent bg-lime text-ink hover:bg-[#e4f985]',
   'outline-light':
     'border-white/[0.46] bg-white/[0.06] text-white hover:border-white hover:bg-white/[0.14]',
 }
