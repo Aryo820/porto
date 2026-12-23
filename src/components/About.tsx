@@ -91,7 +91,6 @@ export function About({ theme }: { theme: Theme }) {
       <div className="mt-2xl">
         <div className="flex flex-col gap-sm">
           <h3 className="font-title text-pixel-title text-primary">HOW I WORK</h3>
-          <p className="max-w-[36rem] font-body text-body-lg text-muted text-pretty">Prinsip yang memandu cara saya merancang, membangun, dan merilis aplikasi.</p>
         </div>
 
         <div className="items-stretch gap-lg grid grid-cols-1 md:grid-cols-3 mt-xl">
@@ -135,7 +134,6 @@ export function About({ theme }: { theme: Theme }) {
         <div className="flex flex-col gap-sm">
           <span className={pixelLabel}>CERTIFICATIONS</span>
           <h3 className="font-headline text-headline-lg text-text max-[379px]:text-headline-md text-balance">Tersertifikasi BNSP</h3>
-          <p className="max-w-[36rem] font-body text-body-md text-muted text-pretty">Dari desain grafis, editing video, hingga pengembangan web dan mobile.</p>
         </div>
 
         <ol className="items-stretch gap-lg grid grid-cols-1 md:grid-cols-2 mt-xl">
