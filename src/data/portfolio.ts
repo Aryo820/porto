@@ -24,20 +24,6 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: "jagadosis",
-    title: "JagaDosis",
-    tagline: "Pengingat jadwal minum obat",
-    category: "Mobile",
-    track: "mobile",
-    stack: ["Flutter", "Firebase", "Local Notification"],
-    summary: "Aplikasi pengingat obat dengan jadwal otomatis, riwayat konsumsi, dan pemantauan kepatuhan.",
-    overview:
-      "JagaDosis adalah aplikasi mobile yang membantu pengguna mengelola jadwal konsumsi obat secara lebih teratur. Aplikasi menyediakan pengingat minum obat otomatis, mencatat riwayat konsumsi, dan memantau kepatuhan pengguna terhadap jadwal pengobatan. Sistem akun dan penyimpanan data berbasis cloud membuat informasinya mudah dikelola dan terintegrasi.",
-    problem: "Pengguna sering lupa jadwal minum obat dan sulit memantau kepatuhan pengobatan secara konsisten.",
-    solution: "JagaDosis mengirim pengingat otomatis, mencatat riwayat konsumsi, dan menyimpan data di cloud agar jadwal mudah dipantau.",
-    features: ["Pengingat jadwal minum obat otomatis", "Pencatatan riwayat konsumsi obat", "Pemantauan kepatuhan terhadap jadwal pengobatan", "Sistem akun pengguna", "Penyimpanan data berbasis cloud"],
-  },
-  {
     id: "examseal",
     title: "ExamSeal",
     tagline: "Pengawasan ujian digital",
@@ -56,6 +42,20 @@ export const projects: Project[] = [
       "Pembatasan akses ketika terjadi pelanggaran",
       "Konfirmasi pengawas untuk menyelesaikan atau mengulang ujian",
     ],
+  },
+  {
+    id: "jagadosis",
+    title: "JagaDosis",
+    tagline: "Pengingat jadwal minum obat",
+    category: "Mobile",
+    track: "mobile",
+    stack: ["Flutter", "Firebase", "Local Notification"],
+    summary: "Aplikasi pengingat obat dengan jadwal otomatis, riwayat konsumsi, dan pemantauan kepatuhan.",
+    overview:
+      "JagaDosis adalah aplikasi mobile yang membantu pengguna mengelola jadwal konsumsi obat secara lebih teratur. Aplikasi menyediakan pengingat minum obat otomatis, mencatat riwayat konsumsi, dan memantau kepatuhan pengguna terhadap jadwal pengobatan. Sistem akun dan penyimpanan data berbasis cloud membuat informasinya mudah dikelola dan terintegrasi.",
+    problem: "Pengguna sering lupa jadwal minum obat dan sulit memantau kepatuhan pengobatan secara konsisten.",
+    solution: "JagaDosis mengirim pengingat otomatis, mencatat riwayat konsumsi, dan menyimpan data di cloud agar jadwal mudah dipantau.",
+    features: ["Pengingat jadwal minum obat otomatis", "Pencatatan riwayat konsumsi obat", "Pemantauan kepatuhan terhadap jadwal pengobatan", "Sistem akun pengguna", "Penyimpanan data berbasis cloud"],
   },
   {
     id: "attendio",
