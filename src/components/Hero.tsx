@@ -1,9 +1,13 @@
 import { ArrowDown } from "lucide-react";
 import heroWorkspace from "../assets/hero-workspace.jpg";
+import heroWorkspaceLight from "../assets/wok-lightmode.jpeg";
 import { techRail } from "../data/portfolio";
+import type { Theme } from "../lib/theme";
 import { buttonClass, container } from "../lib/ui";
 
-export function Hero() {
+export function Hero({ theme }: { theme: Theme }) {
+  const isLight = theme === "light";
+
   return (
     <section id="beranda" aria-labelledby="hero-title" className={`${container} pt-2xl pb-2xl lg:pt-3xl`}>
       <div className="items-center gap-2xl grid grid-cols-1 lg:grid-cols-12">
@@ -48,8 +52,12 @@ export function Hero() {
             <span className="-right-0.5 -bottom-0.5 absolute bg-primary size-2" aria-hidden="true" />
             <div className="bg-bg border border-border rounded-sm overflow-hidden">
               <img
-                src={heroWorkspace}
-                alt="Ilustrasi pixel-art meja kerja developer di malam hari: avatar di depan monitor menyala, lampu meja, tanaman, rak, dan jendela malam."
+                src={isLight ? heroWorkspaceLight : heroWorkspace}
+                alt={
+                  isLight
+                    ? "Ilustrasi pixel-art meja kerja developer di siang hari: avatar di depan monitor menyala, lampu meja, tanaman, rak, dan jendela dengan langit biru."
+                    : "Ilustrasi pixel-art meja kerja developer di malam hari: avatar di depan monitor menyala, lampu meja, tanaman, rak, dan jendela malam."
+                }
                 width={1200}
                 height={896}
                 fetchPriority="high"

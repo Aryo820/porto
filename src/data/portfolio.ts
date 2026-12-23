@@ -1,7 +1,7 @@
 export const navLinks = [
   { id: "beranda", label: "Beranda" },
-  { id: "proyek", label: "Proyek" },
   { id: "tentang", label: "Tentang" },
+  { id: "proyek", label: "Proyek" },
   { id: "keahlian", label: "Keahlian" },
   { id: "kontak", label: "Kontak" },
 ] as const;

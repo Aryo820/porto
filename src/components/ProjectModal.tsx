@@ -11,7 +11,7 @@ type ProjectModalProps = {
 };
 
 const modalClass =
-  "m-auto h-[min(720px,calc(100dvh_-_32px))] w-[min(1040px,calc(100vw_-_32px))] max-w-none overflow-hidden rounded-md border border-border bg-bg p-0 text-text open:animate-modal-in backdrop:animate-backdrop-in backdrop:bg-[rgba(4,10,9,0.82)] max-[600px]:h-[min(680px,calc(100dvh_-_20px))] max-[600px]:w-[calc(100vw_-_20px)]";
+  "m-auto h-[min(720px,calc(100dvh_-_32px))] w-[min(1040px,calc(100vw_-_32px))] max-w-none overflow-hidden rounded-md border border-border bg-bg p-0 text-text open:animate-modal-in backdrop:animate-backdrop-in backdrop:bg-backdrop max-[600px]:h-[min(680px,calc(100dvh_-_20px))] max-[600px]:w-[calc(100vw_-_20px)]";
 
 const modalCloseClass = "inline-flex size-11 shrink-0 items-center justify-center rounded-sm border border-border bg-bg/85 text-text transition-colors duration-[180ms] hover:border-primary hover:text-primary";
 
@@ -48,8 +48,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
             <ProjectArt id={project.id} />
           </div>
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,21,20,0.35)_0%,rgba(11,21,20,0.55)_38%,rgba(11,21,20,0.92)_100%)] pointer-events-none" aria-hidden="true" />
-          <div className="max-[780px]:hidden absolute inset-0 bg-[linear-gradient(90deg,rgba(11,21,20,0.78)_0%,rgba(11,21,20,0.3)_55%,rgba(11,21,20,0)_100%)] pointer-events-none" aria-hidden="true" />
+          <div className="project-modal-scrim-v absolute inset-0 pointer-events-none" aria-hidden="true" />
+          <div className="project-modal-scrim-h max-[780px]:hidden absolute inset-0 pointer-events-none" aria-hidden="true" />
 
           <div className="relative flex flex-col flex-1 justify-between gap-xl p-lg sm:p-xl min-h-0 overflow-y-auto overscroll-contain">
             <header className="flex justify-end items-center gap-md">

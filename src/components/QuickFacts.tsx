@@ -3,10 +3,10 @@ import { heroStats } from '../data/portfolio'
 function ProjectsIcon() {
   return (
     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <rect x="2" y="3" width="16" height="14" stroke="#67E8A5" strokeWidth="1.5" />
-      <rect x="5" y="6" width="4" height="4" fill="#67E8A5" />
-      <rect x="11" y="6" width="4" height="2" fill="#A78BFA" />
-      <rect x="11" y="10" width="4" height="2" fill="#A3B4AE" />
+      <rect x="2" y="3" width="16" height="14" stroke="var(--color-primary)" strokeWidth="1.5" />
+      <rect x="5" y="6" width="4" height="4" fill="var(--color-primary)" />
+      <rect x="11" y="6" width="4" height="2" fill="var(--color-secondary)" />
+      <rect x="11" y="10" width="4" height="2" fill="var(--color-muted)" />
     </svg>
   )
 }
@@ -16,7 +16,7 @@ function LearningIcon() {
     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
       <path
         d="M10 2L12 7H17L13 10.5L14.5 16L10 12.8L5.5 16L7 10.5L3 7H8L10 2Z"
-        stroke="#FACC15"
+        stroke="var(--color-highlight)"
         strokeWidth="1.5"
         strokeLinejoin="miter"
       />

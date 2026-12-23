@@ -80,15 +80,15 @@ export function Contact() {
         <span className="flex-1 bg-border h-px" />
         <span className="inline-flex justify-center items-center bg-surface border border-border rounded-full size-10 shrink-0">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M8 8L4 12L8 16" stroke="#67E8A5" strokeWidth="2" strokeLinecap="square" />
-            <path d="M16 8L20 12L16 16" stroke="#67E8A5" strokeWidth="2" strokeLinecap="square" />
-            <path d="M13.5 6.5L10.5 17.5" stroke="#A78BFA" strokeWidth="2" strokeLinecap="square" />
+            <path d="M8 8L4 12L8 16" stroke="var(--color-primary)" strokeWidth="2" strokeLinecap="square" />
+            <path d="M16 8L20 12L16 16" stroke="var(--color-primary)" strokeWidth="2" strokeLinecap="square" />
+            <path d="M13.5 6.5L10.5 17.5" stroke="var(--color-secondary)" strokeWidth="2" strokeLinecap="square" />
           </svg>
         </span>
         <span className="flex-1 bg-border h-px" />
       </div>
 
-      <div className="relative bg-[linear-gradient(135deg,rgba(103,232,165,0.12),rgba(23,40,36,0)_42%,rgba(167,139,250,0.18))] bg-surface-raised mx-auto p-lg sm:p-xl border border-primary/60 rounded-md w-full max-w-[840px] text-center">
+      <div className="relative bg-surface-raised contact-cta-card mx-auto p-lg sm:p-xl border border-primary/60 rounded-md w-full max-w-[840px] text-center">
         <span className="top-2 left-2 absolute bg-primary size-2" aria-hidden="true" />
         <span className="top-2 right-2 absolute bg-primary size-2" aria-hidden="true" />
         <span className="bottom-2 left-2 absolute bg-primary size-2" aria-hidden="true" />

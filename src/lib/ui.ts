@@ -39,4 +39,4 @@ export const tagClass =
 export const pixelLabel = 'font-title text-pixel-label text-primary'
 
 export const fieldClass =
-  'w-full rounded-sm border border-muted/60 bg-bg px-md py-3 font-body text-body-md text-text placeholder:text-muted/70 focus:border-primary focus:ring-1 focus:ring-primary focus-visible:outline-none'
+  'w-full rounded-sm border border-muted/75 bg-bg px-md py-3 font-body text-body-md text-text placeholder:text-muted focus:border-primary focus:ring-1 focus:ring-primary focus-visible:outline-none'

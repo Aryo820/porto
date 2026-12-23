@@ -1,6 +1,8 @@
 import { ArrowRight, Award, Briefcase } from "lucide-react";
 import portrait from "../assets/portrait.png";
+import portraitLight from "../assets/light-mode.jpeg";
 import { certifications } from "../data/portfolio";
+import type { Theme } from "../lib/theme";
 import { buttonClass, container, pixelLabel } from "../lib/ui";
 
 const principles = [
@@ -27,7 +29,7 @@ const principles = [
   },
 ] as const;
 
-export function About() {
+export function About({ theme }: { theme: Theme }) {
   return (
     <section id="tentang" aria-labelledby="about-title" className={`${container} py-2xl`}>
       <div className="items-center gap-2xl grid grid-cols-1 lg:grid-cols-12">
@@ -37,7 +39,15 @@ export function About() {
             <span className="-top-0.5 -right-0.5 absolute bg-primary size-2" aria-hidden="true" />
             <span className="-bottom-0.5 -left-0.5 absolute bg-primary size-2" aria-hidden="true" />
             <span className="-right-0.5 -bottom-0.5 absolute bg-primary size-2" aria-hidden="true" />
-            <img src={portrait} alt="Ilustrasi potret Aryo Putranto Pramudityas" width={864} height={1152} loading="lazy" decoding="async" className="border border-border rounded-sm w-full h-full object-cover object-top" />
+            <img
+              src={theme === "light" ? portraitLight : portrait}
+              alt="Ilustrasi potret Aryo Putranto Pramudityas"
+              width={864}
+              height={1152}
+              loading="lazy"
+              decoding="async"
+              className="border border-border rounded-sm w-full h-full object-cover object-top"
+            />
           </div>
         </div>
 

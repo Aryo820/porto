@@ -1,21 +1,22 @@
 # DESIGN.md: MY DIGITAL WORLD
 
-> **Design Read:** portofolio pribadi Aryo Putranto Pramudityas (Web & Mobile Developer) untuk perekrut dan calon kolaborator, dalam bahasa visual **retro-pixel developer terminal** di atas kanvas gelap hijau-hitam, dial **ENERGY 4 / RHYTHM 4 / MOTION 2**.
+> **Design Read:** portofolio pribadi Aryo Putranto Pramudityas (Web & Mobile Developer) untuk perekrut dan calon kolaborator, dalam bahasa visual **retro-pixel developer terminal** di atas kanvas gelap hijau-hitam (default) dengan **mode terang kertas krem + aksen amber kayu** sebagai varian manual, dial **ENERGY 4 / RHYTHM 4 / MOTION 2**.
 
 Dokumen ini adalah sumber arah visual. Implementasi token ada di `src/styles/tailwind.css`; kelas bersama ada di `src/lib/ui.ts`. Arah desain mengikuti layar Stitch "Pixel Developer Portfolio Homepage" dan dijalankan sebagai satu halaman gulir.
 
 ## 1. Identitas & Prinsip
 
-- **Ide inti:** ruang kerja developer di malam hari — terminal hijau mint, grid piksel 32px, dan label mesin tik piksel di atas permukaan gelap.
+- **Ide inti:** ruang kerja developer — mode gelap (default) menghadirkan terminal hijau mint, grid piksel 32px, dan label mesin tik piksel di atas permukaan gelap.
+- **Mode terang (opsional):** ruang kerja yang sama di siang hari — kertas krem hangat untuk latar, panel, dan kartu; grid amber tipis; aksen amber-kayu, ungu, dan teal yang tetap tegas. Bukan invers otomatis: setiap token dan ilustrasi punya padanan terang yang dirancang terpisah.
 - **Kesan yang dituju:** teknis, hangat, sedikit nostalgia arcade, tetapi isi dan keterbacaan tetap serius. Bukan template SaaS dan bukan dark-mode generik.
-- **Satu halaman, lima section:** `#beranda` → `#proyek` → `#tentang` → `#keahlian` → `#kontak`, ditutup footer.
+- **Satu halaman, lima section:** `#beranda` → `#tentang` → `#proyek` → `#keahlian` → `#kontak`, ditutup footer.
 - **Fokus per layar:** satu elemen dominan per section (headline hero + frame workspace, judul proyek, nama di profil, judul keahlian, ajakan kontak). Sisanya meredup lewat warna `muted` dan ukuran.
 - **Ritme tidak seragam:** hero 7/5 kolom, strip 2 fakta, grid proyek 2 kolom, profil + prinsip + timeline + 4 sertifikasi (grid 2×2), readout + 4 kartu tech tree, kartu form sempit (680px) → pembatas `</>` → kartu CTA lebar (840px) bergradien halus.
 - **Motif identitas:** logo terminal `</>` dalam kotak berbingkai, grid piksel halus di latar, kotak status berkedip, penanda sudut 2px pada frame gambar, label `font-title` (Press Start 2P) untuk penanda kecil.
 
 ## 2. Palet & Peran
 
-Token di `@theme` (`src/styles/tailwind.css`) dipakai lewat utility Tailwind (`bg-bg`, `bg-surface`, `text-primary`, dst.).
+Token di `@theme` (`src/styles/tailwind.css`) dipakai lewat utility Tailwind (`bg-bg`, `bg-surface`, `text-primary`, dst.). Mode gelap memakai nilai default; mode terang menimpa token yang sama di `:root[data-theme='light']`, sehingga utility dan ilustrasi SVG ikut berganti tanpa kelas ganda.
 
 | Token `@theme` | Nilai | Peran |
 |---|---|---|
@@ -30,8 +31,36 @@ Token di `@theme` (`src/styles/tailwind.css`) dipakai lewat utility Tailwind (`b
 | `--color-text` | `#F3F7F5` | Teks utama |
 | `--color-muted` | `#A3B4AE` | Teks sekunder, label, caption |
 | `--color-on-primary` | `#0B1514` | Teks di atas `primary` |
+| `--color-on-highlight` | `#0B1514` | Teks di atas `highlight` |
+| `--color-backdrop` | `rgba(4,10,9,0.82)` | Backdrop `dialog::backdrop` (nilai terang: `rgba(43,33,24,0.55)`) |
 
-Pasangan kontras teks yang diverifikasi AA: `text/bg` 17.17:1, `muted/bg` 8.57:1, `muted/surface` 7.84:1, `muted/surface-raised` 7.10:1, `primary/bg` 12.07:1, `primary/surface-raised` 10.01:1, `primary-soft/surface-raised` 11.99:1, `secondary/surface-raised` 5.65:1, `highlight/surface-raised` 10.04:1, `on-primary/primary` 12.07:1. Border dekoratif `#29443D` tidak dipakai sebagai satu-satunya pembeda kontrol: field form memakai `border-muted/60` (3.67:1 di atas surface) dan placeholder `text-muted/70` (4.74:1 di atas bg). Kartu CTA kontak memakai overlay gradien mint→transparan→ungu di atas `surface-raised`; kontras teks terendah di atas gradien tetap AA (`text` 10.58:1, `muted` 5.28:1, `primary` 7.44:1).
+Pasangan kontras teks yang diverifikasi AA di mode gelap: `text/bg` 17.17:1, `muted/bg` 8.57:1, `muted/surface` 7.84:1, `muted/surface-raised` 7.10:1, `primary/bg` 12.07:1, `primary/surface-raised` 10.01:1, `primary-soft/surface-raised` 11.99:1, `secondary/surface-raised` 5.65:1, `highlight/surface-raised` 10.04:1, `on-primary/primary` 12.07:1, `on-highlight/highlight` 12.12:1. Border dekoratif `#29443D` tidak dipakai sebagai satu-satunya pembeda kontrol: field form memakai `border-muted/75` (5.28:1 di atas bg) dan placeholder `placeholder:text-muted` (8.57:1 di atas bg). Kartu CTA kontak memakai overlay gradien mint→transparan→ungu di atas `surface-raised`; kontras teks terendah di atas gradien tetap AA (`text` 10.58:1, `muted` 5.28:1, `primary` 7.44:1).
+
+### Mode terang (`:root[data-theme='light']`)
+
+Token `@theme` yang sama ditimpa di `:root[data-theme='light']` di `src/styles/tailwind.css`; tidak ada kelas warna hardcoded di komponen.
+
+| Token | Nilai terang | Peran |
+|---|---|---|
+| `--color-bg` | `#F4EDE1` | Latar halaman kertas krem, latar artwork, latar input |
+| `--color-surface` | `#FBF7EF` | Header, panel, kartu dalam |
+| `--color-surface-raised` | `#FFFDF8` | Kartu proyek, kartu keahlian, kartu prinsip, kartu CTA kontak |
+| `--color-border` | `#D6C6AF` | Garis 1px, pemisah, bingkai dekoratif |
+| `--color-primary` | `#AD4E0A` | Aksi utama, aksen aktif, status, highlight teks (amber kayu) |
+| `--color-primary-soft` | `#8A3E08` | Hover tombol primary (lebih gelap saat ditekan) |
+| `--color-secondary` | `#6D4BA8` | Aksen sekunder (label, ilustrasi) |
+| `--color-highlight` | `#0F766E` | Aksen ketiga (peringatan, bintang, aksen visual) |
+| `--color-text` | `#2B2118` | Teks utama |
+| `--color-muted` | `#6B5B4A` | Teks sekunder, label, caption |
+| `--color-on-primary` | `#FFF9EE` | Teks di atas `primary` |
+| `--color-on-highlight` | `#FFFDF8` | Teks di atas `highlight` |
+| `--color-backdrop` | `rgba(43,33,24,0.55)` | Backdrop modal terang |
+
+Kontras mode terang yang diverifikasi AA: `text/bg` 13.53:1, `text/surface-raised` 15.49:1, `muted/bg` 5.60:1, `muted/surface-raised` 6.41:1, `primary/bg` 4.66:1, `primary/surface-raised` 5.34:1, `on-primary/primary` 5.18:1, `on-primary/primary-soft` 7.23:1, `secondary/bg` 5.60:1, `secondary/surface-raised` 6.41:1, `highlight/bg` 4.70:1, `highlight/surface-raised` 5.38:1, `on-highlight/highlight` 5.38:1. Field form memakai `border-muted/75` (3.60:1 terhadap `surface` kartu form) dan placeholder `placeholder:text-muted` (5.60:1 di atas bg). Gradien CTA kontak versi terang: `rgba(173,78,10,0.12)` → transparan → `rgba(109,75,168,0.14)`.
+
+**Perilaku tema:** default gelap; pengguna mengganti lewat tombol toggle di header (ikon Sun/Moon, 44px, `aria-label` dinamis "Aktifkan mode terang" / "Aktifkan mode gelap"). Pilihan disimpan di `localStorage` dengan kunci `yowsdev-theme`; tidak ada pembacaan otomatis `prefers-color-scheme`. Skrip inline di `index.html` membaca kunci tersebut sebelum paint (mengatur `data-theme` dan `meta[name="theme-color"]`) agar tidak ada kilatan tema, lalu `src/lib/theme.ts` menyinkronkan state React dengan `data-theme` dan `meta[name="theme-color"]` (`#0B1514` / `#F4EDE1`). `color-scheme` mengikuti tema agar kontrol native (scrollbar, textarea resize) ikut menyesuaikan.
+
+**Transisi Circular Reveal:** perpindahan tema (gelap → terang maupun terang → gelap) memakai View Transitions API (`document.startViewTransition`) dengan snapshot tema baru di `::view-transition-new(root)` di atas snapshot lama (`::view-transition-old(root)`). Animasi WAAPI `clip-path` mengembang dari `circle(0px at x y)` ke `circle(radius at x y)` selama `560ms` dengan easing `cubic-bezier(0.2, 0, 0, 1)` dan `fill: both`; radius dihitung ke sudut viewport terjauh dari titik asal. Titik asal diambil dari koordinat kursor/ketukan (`event.detail !== 0`), lalu di-clamp ke batas viewport; aktivasi keyboard (tanpa koordinat pointer) memakai pusat tombol toggle. State React di-commit sinkron dengan `flushSync` di dalam callback transisi dan tema diterapkan lewat `useLayoutEffect`; sebelum snapshot baru diambil, `settleVisibleImages()` menunggu gambar yang terlihat selesai decode (maksimum `250ms`) agar ilustrasi tema baru tidak berkedip. Cross-fade default dimatikan di CSS (`animation: none`, `mix-blend-mode: normal`, snapshot lama `z-index: 0`, snapshot baru `z-index: 1`). Jika View Transitions API/WAAPI tidak tersedia atau `prefers-reduced-motion: reduce` aktif, tema langsung berganti tanpa reveal. Input pointer selama overlay transisi berlangsung diabaikan browser; state React dan `localStorage` tetap konsisten setelah transisi selesai.
 
 ## 3. Tipografi
 
@@ -43,8 +72,9 @@ Pasangan kontras teks yang diverifikasi AA: `text/bg` 17.17:1, `muted/bg` 8.57:1
 ## 4. Aturan Teknik
 
 ### Latar & grid
-- **Satu-satunya grid di latar halaman:** grid piksel 32px via dua `linear-gradient` di `body` dengan garis `rgba(103,232,165,0.035)`.
-- Artwork proyek memakai grid 30px internal sendiri di dalam SVG (`PixelGrid`), bukan latar tambahan di section.
+- **Satu-satunya grid di latar halaman:** grid piksel 32px via dua `linear-gradient` di `body` dengan garis `rgba(103,232,165,0.035)` (mode terang: `rgba(173,78,10,0.06)`).
+- Artwork proyek memakai grid 30px internal sendiri di dalam SVG (`PixelGrid`), bukan latar tambahan di section. Warna artwork memakai token `--art-bg`, `--art-surface`, `--art-raised`, `--art-border`, `--art-primary`, `--art-secondary`, `--art-highlight`, `--art-muted`, `--art-text` yang didefinisikan di `:root` (nilai gelap) dan `:root[data-theme='light']` (nilai terang) sehingga ilustrasi, scrim modal (`--modal-scrim-v/h`), dan gradien CTA kontak (`--contact-cta-bg`) ikut berganti tanpa duplikasi komponen.
+- Ilustrasi foto/bitmap: `hero-workspace.jpg` dan `portrait.png` untuk gelap, `wok-lightmode.jpeg` dan `light-mode.jpeg` untuk terang; dipilih di `Hero.tsx` dan `About.tsx` berdasarkan prop `theme`.
 - Tidak ada noise, blob, atau gradien dekoratif.
 
 ### Bingkai, radius, elevasi
@@ -60,24 +90,25 @@ Pasangan kontras teks yang diverifikasi AA: `text/bg` 17.17:1, `muted/bg` 8.57:1
 - Frame gambar hero dan profil memakai penanda sudut kotak 2px (`bg-primary`) di empat sudut; kartu CTA kontak memakai penanda 8px di dalam bingkai `border-primary/60`.
 
 ### Ikon & panah
-- Ikon Lucide hanya untuk fungsi literal: `ArrowRight` (lihat proyek / detail), `ArrowUpRight` (tautan eksternal), `Mail`, `Send`, `Menu`, `X`, `Award`, `Briefcase`, `CircleAlert`, `Lightbulb`, `Wrench`.
+- Ikon Lucide hanya untuk fungsi literal: `ArrowRight` (lihat proyek / detail), `ArrowDown` (scroll ke proyek), `ArrowUpRight` (tautan eksternal), `Mail`, `Send`, `Menu`, `X`, `Award`, `Briefcase`, `CircleAlert`, `Lightbulb`, `Wrench`, `Moon`, `Sun` (toggle tema).
 - `GitHubIcon` adalah SVG kustom (`src/components/GithubIcon.tsx`).
-- Ikon fakta singkat (proyek, belajar) adalah SVG piksel kustom di `QuickFacts.tsx` dengan palet mint/purple/abu/kuning.
-- Logo terminal dan favicon memakai SVG `</>` piksel dengan latar `surface-raised` dan border mint.
+- Ikon fakta singkat (proyek, belajar) adalah SVG piksel kustom di `QuickFacts.tsx` dengan stroke/fill token CSS (`--color-primary`, `--color-secondary`, `--color-highlight`, `--color-muted`), mengikuti kedua tema.
+- Favicon statis memakai SVG `</>` piksel (latar gelap, aksen mint–ungu); badge pembatas `</>` di Kontak memakai token `primary`/`secondary` sehingga mengikuti tema.
 
 ### Komponen & state
-- **Header:** sticky 72px, scroll-spy dengan `aria-current="location"`, CTA "LET'S TALK" (tampil ≥1280px), menu mobile disclosure (Escape, klik luar, resize ≥1024px menutup; target sentuh ≥44px).
-- **Tombol:** `buttonClass({ variant, size })` — `primary` (mint, teks gelap), `secondary` (surface + border), `ghost` (surface-raised). Lift hover 1px, transisi 180–200ms `cubic-bezier(0.2,0,0,1)`.
+- **Header:** sticky 72px, scroll-spy dengan `aria-current="location"`, CTA "LET'S TALK" (tampil ≥1280px), tombol toggle tema 44px (ikon `Sun`/`Moon`), menu mobile disclosure (Escape, klik luar, resize ≥1024px menutup; target sentuh ≥44px).
+- **Tombol:** `buttonClass({ variant, size })` — `primary` (mint di mode gelap, amber-kayu di mode terang; teks `on-primary`), `secondary` (surface + border), `ghost` (surface-raised). Lift hover 1px, transisi 180–200ms `cubic-bezier(0.2,0,0,1)`.
 - **Kartu proyek:** grid 2×2, `article` relative dengan cover ilustrasi berbingkai rasio 4:3 di atas; body berisi pill kategori (Mobile mint, Web lavender), tombol ikon bulat panah dengan stretched area `after:absolute after:inset-0` untuk membuka modal, judul, ringkasan 2 baris (`line-clamp-2`), dan chip stack di bagian bawah. Fokus keyboard terlihat lewat `has-[button:focus-visible]` outline pada kartu. Hover mengangkat kartu 4px dan border menjadi `primary`.
 - **Filter proyek:** tombol `aria-pressed` (Semua/Mobile/Web) + hitungan `role="status"`.
-- **Modal proyek:** `<dialog>` native via `showModal()`/`close()`, tanpa `role="dialog"`/`aria-modal`, tutup lewat tombol X, Escape (`onCancel`), dan klik backdrop (`event.target === event.currentTarget`). Tampilan berupa background ilustrasi `ProjectArt` full-bleed dengan scrim gradien gelap dan teks overlay (tagline, judul, ringkasan rata kanan-kiri, kartu Masalah/Solusi, blok Technologies berikon `Wrench`, dan banner CTA "Diskusi via Email") agar tidak penuh. Scroll body tidak dikunci; `dialog:modal` dan `dialog::backdrop` memakai `overscroll-behavior: contain`. Mobile: area scroll internal.
+- **Modal proyek:** `<dialog>` native via `showModal()`/`close()`, tanpa `role="dialog"`/`aria-modal`, tutup lewat tombol X, Escape (`onCancel`), dan klik backdrop (`event.target === event.currentTarget`). Tampilan berupa background ilustrasi `ProjectArt` full-bleed dengan scrim gradien sesuai tema (`--modal-scrim-v` / `--modal-scrim-h`: gelap di mode gelap, krem di mode terang; backdrop `--color-backdrop`) dan teks overlay (tagline, judul, ringkasan rata kanan-kiri, kartu Masalah/Solusi, blok Technologies berikon `Wrench`, dan banner CTA "Diskusi via Email") agar tidak penuh. Scroll body tidak dikunci; `dialog:modal` dan `dialog::backdrop` memakai `overscroll-behavior: contain`. Mobile: area scroll internal.
 - **Tech tree:** tombol skill `aria-pressed`; readout `aria-live="polite"` menampilkan nama skill dan catatan praktis.
-- **Kontak:** kartu form sempit (maks 680px, centered): eyebrow `TETAP TERHUBUNG`, H2 "Tinggalkan kontakmu", dua paragraf penjelas, field Nama + Email (2 kolom), Pesan, tombol "Kirim pesan", dan microcopy privasi. Pembatas horizontal dengan badge bulat `</>`. Lalu kartu CTA lebar (maks 840px) bergradien mint/ungu halus dengan penanda sudut: H3 "Punya ide atau peluang? Mari ngobrol.", tombol "Kirim Email", tombol ikon bulat 44px (GitHub), dan alamat email. Form uncontrolled dengan validasi native, submit membuka `mailto:` berisi subject/body (tanpa backend).
-- **Field form:** `fieldClass` di `src/lib/ui.ts` — `bg-bg`, border `muted/60`, fokus border + ring 1px `primary`.
+- **Kontak:** kartu form sempit (maks 680px, centered): eyebrow `TETAP TERHUBUNG`, H2 "Tinggalkan kontakmu", dua paragraf penjelas, field Nama + Email (2 kolom), Pesan, tombol "Kirim pesan", dan microcopy privasi. Pembatas horizontal dengan badge bulat `</>`. Lalu kartu CTA lebar (maks 840px) bergradien halus via `--contact-cta-bg` (mint/ungu di mode gelap, amber/ungu di mode terang) dengan penanda sudut: H3 "Punya ide atau peluang? Mari ngobrol.", tombol "Kirim Email", tombol ikon bulat 44px (GitHub), dan alamat email. Form uncontrolled dengan validasi native, submit membuka `mailto:` berisi subject/body (tanpa backend).
+- **Field form:** `fieldClass` di `src/lib/ui.ts` — `bg-bg`, border `muted/75`, placeholder `text-muted`, fokus border + ring 1px `primary`.
 
 ### Gerak
 - `animate-pixel-blink` (kotak status, 1.4s steps), `animate-menu-in`, `animate-modal-in`, `animate-backdrop-in`. Tidak ada animasi loop dekoratif lain.
-- `prefers-reduced-motion: reduce` mematikan animasi/transisi dan smooth scroll.
+- **Circular Reveal tema:** `560ms`, `cubic-bezier(0.2, 0, 0, 1)`, lingkaran dari titik klik/tap (fallback pusat tombol) hingga sudut terjauh viewport; diterapkan pada `::view-transition-new(root)` dan hanya berjalan saat View Transitions API tersedia.
+- `prefers-reduced-motion: reduce` mematikan animasi/transisi dan smooth scroll, termasuk melewati Circular Reveal sehingga tema berganti langsung.
 - `html { scroll-behavior: smooth; scroll-padding-top: 88px }` agar anchor tidak tertutup header sticky.
 
 ### Konten & kejujuran
@@ -91,14 +122,18 @@ Pasangan kontras teks yang diverifikasi AA: `text/bg` 17.17:1, `muted/bg` 8.57:1
 - Navigasi keyboard penuh, `aria-current` scroll-spy, `aria-expanded`/`aria-controls` menu mobile, `aria-pressed` filter dan skill, `aria-live` readout skill dan status form.
 - Dialog native mengelola fokus; fokus kembali ke pemicu saat ditutup.
 - Fokus terlihat: outline 2px `primary` offset 2px secara global; kartu proyek memakai outline pada kartu.
-- Target sentuh minimal 44px pada kontrol interaktif; kontras teks AA (lihat bagian 2).
+- Toggle tema dapat dijangkau keyboard, punya `aria-label` + `title` yang menyebut aksi berikutnya, dan area sentuh 44px.
+- Target sentuh minimal 44px pada kontrol interaktif; kontras teks AA di kedua tema (lihat bagian 2).
 
 ## 6. Peta File
 
-- `src/styles/tailwind.css`: token `@theme` (warna, font, ukuran teks, radius, spacing, easing, animasi), keyframes, `@layer base` (body + grid piksel, fokus, dialog overscroll, reduced motion).
+- `src/styles/tailwind.css`: token `@theme` (warna, font, ukuran teks, radius, spacing, easing, animasi), token tema terang + artwork/modal/CTA (`:root[data-theme='light']`), aturan `::view-transition-old/new(root)` untuk Circular Reveal, keyframes, `@layer base` (body + grid piksel, fokus, dialog overscroll, reduced motion).
+- `src/lib/theme.ts`: tipe `Theme` & `ThemeOrigin`, kunci `yowsdev-theme`, `getInitialTheme`, `applyTheme`, `storeTheme`, `revealTheme`, `settleVisibleImages`.
+- `src/App.tsx`: state tema, sinkronisasi `data-theme`/`localStorage` via `useLayoutEffect`, `getRevealOrigin`, dan `toggleTheme` yang memanggil `revealTheme` dengan commit `flushSync`.
 - `src/lib/ui.ts`: `buttonClass`, `container`, `section`, `tagClass`, `pixelLabel`, `fieldClass`.
 - `src/data/portfolio.ts`: seluruh konten terstruktur dari CV (`navLinks`, `projects` + `track`, `heroStats`, `techRail`, `skillGroups`, `certifications`, `contact`).
 - `src/components/`: `Header`, `Hero`, `QuickFacts`, `Projects`, `ProjectArt`, `ProjectModal`, `About`, `Skills`, `Contact`, `Footer`, `GithubIcon`.
-- `src/assets/hero-workspace.jpg`, `src/assets/portrait.png`: aset ilustrasi.
+- `src/assets/hero-workspace.jpg`, `src/assets/portrait.png`: ilustrasi mode gelap. `src/assets/wok-lightmode.jpeg`, `src/assets/light-mode.jpeg`: ilustrasi mode terang.
+- `index.html`: meta `color-scheme` (`dark light`), `theme-color`, dan skrip inline anti-kilat tema.
 - `src/assets/fonts/kongtext.ttf`, `src/assets/fonts/kongtext-LICENSE.txt`: font body pixel (Kongtext) dan lisensinya.
 - `public/favicon.svg`: ikon terminal piksel.

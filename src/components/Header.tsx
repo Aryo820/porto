@@ -1,8 +1,14 @@
-import { useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { useEffect, useRef, useState, type MouseEventHandler } from "react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { navLinks } from "../data/portfolio";
+import type { Theme } from "../lib/theme";
 
-const SECTION_IDS = ["beranda", "proyek", "tentang", "keahlian", "kontak"] as const;
+type HeaderProps = {
+  theme: Theme;
+  onToggleTheme: MouseEventHandler<HTMLButtonElement>;
+};
+
+const SECTION_IDS = ["beranda", "tentang", "proyek", "keahlian", "kontak"] as const;
 
 const navLinkBase = "whitespace-nowrap rounded-sm border-b-2 py-xs font-body text-body-sm transition-colors duration-[180ms] [transition-timing-function:cubic-bezier(0.2,0,0,1)]";
 const navLinkIdle = "border-transparent text-muted hover:text-text";
@@ -10,7 +16,7 @@ const navLinkActive = "border-primary text-primary";
 
 const mobileLinkBase = "flex min-h-11 items-center rounded-sm px-md py-3 font-body text-body-md transition-colors duration-[180ms] hover:bg-surface-raised";
 
-export function Header() {
+export function Header({ theme, onToggleTheme }: HeaderProps) {
   const [active, setActive] = useState<string>("beranda");
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -113,6 +119,14 @@ export function Header() {
             className="hidden xl:inline-flex justify-center items-center bg-bg hover:bg-primary px-md py-sm border border-primary rounded min-h-10 font-title text-pixel-label text-primary hover:text-on-primary transition-colors duration-[180ms]">
             LET&apos;S TALK
           </a>
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={theme === "dark" ? "Aktifkan mode terang" : "Aktifkan mode gelap"}
+            title={theme === "dark" ? "Mode terang" : "Mode gelap"}
+            className="inline-flex justify-center items-center bg-surface-raised border border-border hover:border-primary rounded size-11 text-text hover:text-primary transition-colors duration-[180ms]">
+            {theme === "dark" ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+          </button>
           <button
             ref={toggleRef}
             type="button"
