@@ -1,97 +1,144 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'Kongtext';
+  src: url('../assets/fonts/kongtext.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
-  --color-paper: #f4f6f0;
-  --color-paper-deep: #eaeee4;
-  --color-surface: #ffffff;
-  --color-ink: #0e1f1a;
-  --color-ink-soft: #43564f;
-  --color-ink-mute: #53645d;
-  --color-line: rgba(14, 31, 26, 0.12);
-  --color-line-strong: rgba(14, 31, 26, 0.22);
-  --color-cobalt: #1f3be0;
-  --color-cobalt-deep: #1830b8;
-  --color-cobalt-soft: #e7ecff;
-  --color-lime: #d8f36a;
-  --color-lime-soft: #eef9c2;
-  --color-on-dark: #f4f6f0;
-  --color-on-dark-soft: #b9c7c1;
-  --color-on-cobalt-soft: #e6eaff;
-  --color-sky: #dde9ff;
-  --color-peach: #ffe2cd;
-  --color-lavender: #e6e0ff;
+  --color-bg: #0b1514;
+  --color-surface: #111f1c;
+  --color-surface-raised: #172824;
+  --color-border: #29443d;
+  --color-primary: #67e8a5;
+  --color-primary-soft: #a7f3d0;
+  --color-secondary: #a78bfa;
+  --color-highlight: #facc15;
+  --color-text: #f3f7f5;
+  --color-muted: #a3b4ae;
+  --color-on-primary: #0b1514;
+  --color-on-highlight: #0b1514;
 
-  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
-  --font-body: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+  --font-display: 'Press Start 2P', ui-monospace, 'Courier New', monospace;
+  --font-headline: 'Press Start 2P', ui-monospace, 'Courier New', monospace;
+  --font-body: 'Kongtext', ui-monospace, 'Courier New', monospace;
+  --font-title: 'Press Start 2P', ui-monospace, 'Courier New', monospace;
 
-  --radius-sm: 12px;
-  --radius-md: 20px;
-  --radius-lg: 28px;
-  --radius-xl: 40px;
-  --radius-pill: 999px;
-  --radius-circle: 50%;
+  --text-display-lg: 1.75rem;
+  --text-display-lg--line-height: 2.5rem;
+  --text-display-lg--letter-spacing: 0;
+  --text-display-lg--font-weight: 400;
 
-  --shadow-elev-1: 0 1px 2px rgba(14, 31, 26, 0.04), 0 6px 16px rgba(14, 31, 26, 0.06);
-  --shadow-elev-2: 0 4px 10px rgba(14, 31, 26, 0.06), 0 16px 36px rgba(14, 31, 26, 0.1);
-  --shadow-elev-3: 0 24px 64px rgba(4, 12, 30, 0.34);
+  --text-display-lg-mobile: 1.25rem;
+  --text-display-lg-mobile--line-height: 1.875rem;
+  --text-display-lg-mobile--letter-spacing: 0;
+  --text-display-lg-mobile--font-weight: 400;
 
-  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+  --text-headline-lg: 1.25rem;
+  --text-headline-lg--line-height: 1.875rem;
+  --text-headline-lg--letter-spacing: 0;
+  --text-headline-lg--font-weight: 400;
 
-  --spacing-gutter: clamp(20px, 4vw, 32px);
-  --spacing-section: clamp(76px, 8.5vw, 116px);
+  --text-headline-md: 0.875rem;
+  --text-headline-md--line-height: 1.375rem;
+  --text-headline-md--letter-spacing: 0;
+  --text-headline-md--font-weight: 400;
 
-  --container-site: 1200px;
+  --text-pixel-title: 0.875rem;
+  --text-pixel-title--line-height: 1.375rem;
+  --text-pixel-title--letter-spacing: 0;
+  --text-pixel-title--font-weight: 400;
 
-  --text-h2: clamp(2.05rem, 3.8vw, 3.35rem);
-  --text-h3: clamp(1.35rem, 2vw, 1.75rem);
+  --text-pixel-label: 0.875rem;
+  --text-pixel-label--line-height: 1.25rem;
+  --text-pixel-label--letter-spacing: 0;
+  --text-pixel-label--font-weight: 400;
 
-  --animate-preview-in: preview-in 0.4s var(--ease-snap) both;
-  --animate-modal-in: modal-in 0.36s var(--ease-snap) both;
-  --animate-backdrop-in: backdrop-in 0.28s ease both;
-  --animate-menu-in: menu-in 0.24s var(--ease-snap);
-  --animate-orbit-turn: orbit-turn 46s linear infinite;
+  --text-body-lg: 0.875rem;
+  --text-body-lg--line-height: 1.5rem;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.5rem;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.375rem;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-lg--font-weight: 400;
+
+  --text-label-md: 0.875rem;
+  --text-label-md--line-height: 1.25rem;
+  --text-label-md--letter-spacing: 0;
+  --text-label-md--font-weight: 400;
+
+  --text-label-sm: 0.875rem;
+  --text-label-sm--line-height: 1.25rem;
+  --text-label-sm--letter-spacing: 0;
+  --text-label-sm--font-weight: 400;
+
+  --radius: 8px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+  --spacing-section: 80px;
+
+  --ease-hover-fast: cubic-bezier(0.2, 0, 0, 1);
+  --ease-card-lift: ease-out;
+
+  --animate-pixel-blink: cursor-blink 1.4s steps(2, start) infinite;
+  --animate-preview-in: preview-in 0.4s var(--ease-hover-fast) both;
+  --animate-modal-in: modal-in 0.3s var(--ease-hover-fast) both;
+  --animate-backdrop-in: backdrop-in 0.24s ease both;
+  --animate-menu-in: menu-in 0.2s var(--ease-hover-fast);
 }
 
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
+@keyframes cursor-blink {
+  0%,
+  49% {
     opacity: 1;
-    transform: translateY(0);
   }
-}
-
-@keyframes soft-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
+  50%,
+  100% {
+    opacity: 0.15;
   }
 }
 
 @keyframes preview-in {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.975);
+    translate: 0 10px;
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    translate: 0 0;
   }
 }
 
 @keyframes modal-in {
   from {
     opacity: 0;
-    transform: translateY(22px) scale(0.97);
+    translate: 0 16px;
+    scale: 0.98;
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    translate: 0 0;
+    scale: 1;
   }
 }
 
@@ -107,46 +154,41 @@
 @keyframes menu-in {
   from {
     opacity: 0;
-    transform: translateY(-8px) scale(0.99);
+    translate: 0 -6px;
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes orbit-turn {
-  to {
-    transform: rotate(360deg);
+    translate: 0 0;
   }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 96px;
+    scroll-padding-top: 88px;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    color-scheme: light;
+    color-scheme: dark;
     font-synthesis: none;
   }
 
   body {
     min-height: 100dvh;
-    background: var(--color-paper);
-    color: var(--color-ink);
+    background-color: var(--color-bg);
+    background-image:
+      linear-gradient(to right, rgba(103, 232, 165, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(103, 232, 165, 0.035) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: var(--color-text);
     font-family: var(--font-body);
-    font-size: 1rem;
+    font-size: 0.875rem;
     font-weight: 400;
-    line-height: 1.65;
+    line-height: 1.5625;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    overflow-wrap: anywhere;
     overflow-x: clip;
-  }
-
-  body:has(dialog[open]) {
-    overflow: hidden;
   }
 
   h1,
@@ -154,9 +196,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: -0.03em;
+    font-weight: 400;
     color: inherit;
     text-wrap: balance;
   }
@@ -166,13 +206,13 @@
   }
 
   ::selection {
-    background: var(--color-lime);
-    color: var(--color-ink);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-cobalt);
-    outline-offset: 3px;
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
   }
 
   [hidden] {
@@ -182,6 +222,16 @@
   button:not(:disabled),
   [role='button']:not(:disabled) {
     cursor: pointer;
+  }
+
+  /* Keep scroll gestures inside a modal from chaining to the page behind it. */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
   }
 
   @media (prefers-reduced-motion: reduce) {

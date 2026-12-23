@@ -25,3 +25,12 @@ dist-ssr
 
 # CodeGraph local index
 .codegraph/
+
+# Playwright CLI artifacts
+.playwright-cli/
+
+# Build caches & env
+*.tsbuildinfo
+.env
+.env.*
+!.env.example

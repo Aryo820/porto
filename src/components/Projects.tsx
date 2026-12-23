@@ -1,122 +1,101 @@
-import { useState } from 'react'
-import type { CSSProperties } from 'react'
-import { projects } from '../data/portfolio'
-import type { Project } from '../data/portfolio'
-import { ProjectArt } from './ProjectArt'
-import { ProjectModal } from './ProjectModal'
-import {
-  container,
-  section,
-  sectionHead,
-  sectionHeadLead,
-  sectionHeadTitle,
-  tagClass,
-} from '../lib/ui'
+import { useState } from "react";
+import { ArrowRight } from "lucide-react";
+import { projects } from "../data/portfolio";
+import type { Project } from "../data/portfolio";
+import { ProjectArt } from "./ProjectArt";
+import { ProjectModal } from "./ProjectModal";
+import { pixelLabel, tagClass } from "../lib/ui";
 
-const projectsSectionClass = `${section} bg-paper before:absolute before:top-0 before:left-1/2 before:h-px before:w-[min(calc(100%_-_2_*_var(--spacing-gutter)),1200px)] before:-translate-x-1/2 before:bg-line-strong before:content-['']`
+type Filter = "all" | "mobile" | "web";
 
-const projectsGridClass =
-  'grid grid-cols-2 gap-[clamp(20px,2.6vw,32px)] max-[780px]:grid-cols-1'
+const filters: { id: Filter; label: string }[] = [
+  { id: "all", label: "Semua" },
+  { id: "mobile", label: "Mobile" },
+  { id: "web", label: "Web" },
+];
 
-const projectCardClass =
-  'group relative flex flex-col overflow-hidden rounded-lg border border-line bg-surface shadow-elev-1 [transition:translate_0.35s_var(--ease-snap),box-shadow_0.35s_var(--ease-snap),border-color_0.25s_ease] hover:-translate-y-1.5 hover:border-[rgba(14,31,26,0.18)] hover:shadow-elev-2 has-[button:focus-visible]:[outline:3px_solid_var(--color-cobalt)] has-[button:focus-visible]:outline-offset-[4px]'
+const filterBase = "inline-flex min-h-11 items-center rounded-sm border px-sm py-sm font-body text-label-md transition-colors duration-[180ms]";
+const filterActive = "border-primary bg-surface text-primary";
+const filterIdle = "border-border bg-surface-raised text-muted hover:border-primary hover:text-primary";
 
-const projectArtWrapClass =
-  "pointer-events-none relative h-[clamp(214px,21vw,256px)] shrink-0 overflow-hidden [background-color:var(--tint)] bg-[radial-gradient(rgba(14,31,26,0.08)_1px,transparent_1px)] bg-[length:18px_18px] after:pointer-events-none after:absolute after:inset-0 after:border-b after:border-[rgba(14,31,26,0.06)] after:shadow-[inset_0_-28px_40px_-26px_rgba(14,31,26,0.12)] after:content-[''] max-[900px]:h-[230px] max-[780px]:h-[clamp(220px,52vw,280px)]"
-
-const projectTriggerClass =
-  "mt-[22px] flex min-h-14 w-full cursor-pointer items-center border-t border-line pt-[18px] text-left font-body text-[0.9375rem] leading-[1.2] font-bold text-ink [transition:color_0.2s_ease] group-hover:text-cobalt focus-visible:outline-none after:absolute after:inset-0 after:content-['']"
+const cardClass =
+  "group relative flex h-full flex-col overflow-hidden rounded-md border border-border bg-surface-raised transition-[translate,border-color] duration-200 ease-out hover:-translate-y-1 hover:border-primary has-[button:focus-visible]:[outline:2px_solid_var(--color-primary)] has-[button:focus-visible]:outline-offset-4";
 
 export function Projects() {
-  const [activeProject, setActiveProject] = useState<Project | null>(null)
+  const [filter, setFilter] = useState<Filter>("all");
+  const [activeProject, setActiveProject] = useState<Project | null>(null);
+
+  const visible = projects.filter((project) => filter === "all" || project.track === filter);
 
   return (
-    <section
-      id="proyek"
-      className={projectsSectionClass}
-      aria-labelledby="projects-title"
-    >
-      <div className={container}>
-        <div className={sectionHead}>
-          <div>
-            <h2 id="projects-title" className={sectionHeadTitle}>
-              Empat proyek, satu cara kerja:{' '}
-              <span className="text-cobalt">selesaikan masalah.</span>
-            </h2>
-          </div>
-          <p className={sectionHeadLead}>
-            Dari pengingat minum obat hingga operasional laundry, setiap
-            proyek berangkat dari kebutuhan nyata dan dirancang agar mudah
-            dipakai sehari-hari.
-          </p>
-        </div>
-
-        <div className={projectsGridClass}>
-          {projects.map((project, index) => (
-            <article
-              key={project.id}
-              className={projectCardClass}
-              style={
-                {
-                  '--tint': project.tint,
-                  '--stagger': `${index * 70}ms`,
-                } as CSSProperties
-              }
-            >
-              <div className={projectArtWrapClass}>
-                <ProjectArt id={project.id} />
-              </div>
-
-              <div className="flex flex-1 flex-col p-[clamp(22px,2.5vw,30px)]">
-                <div className="flex items-center gap-[10px]">
-                  <span className="inline-flex h-[26px] min-w-[34px] items-center justify-center rounded-pill bg-ink px-2 font-mono text-[0.7rem] leading-none font-semibold tracking-[0.02em] text-lime">
-                    {project.index}
-                  </span>
-                  <span className="text-[0.75rem] leading-[1.2] font-bold tracking-[0.06em] text-ink-mute uppercase">
-                    {project.category}
-                  </span>
-                </div>
-
-                <h3 className="mt-4 text-[clamp(1.75rem,2.5vw,2.15rem)] leading-none tracking-[-0.035em]">
-                  {project.title}
-                </h3>
-                <p className="mt-2 text-[0.9375rem] leading-[1.4] font-bold text-cobalt">
-                  {project.tagline}
-                </p>
-                <p className="mt-3 text-[0.9375rem] leading-[1.68] text-ink-soft">
-                  {project.summary}
-                </p>
-
-                <ul
-                  className="mt-[18px] flex flex-wrap gap-[7px]"
-                  aria-label={`Teknologi ${project.title}`}
-                >
-                  {project.stack.map((item) => (
-                    <li className={tagClass} key={item}>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-
-                <button
-                  type="button"
-                  className={projectTriggerClass}
-                  aria-haspopup="dialog"
-                  aria-label={`Lihat studi kasus ${project.title}`}
-                  onClick={() => setActiveProject(project)}
-                >
-                  <span>Lihat studi kasus</span>
-                </button>
-              </div>
-            </article>
-          ))}
-        </div>
+    <section id="proyek" aria-labelledby="projects-title" className="mx-auto px-5 sm:px-lg py-2xl max-w-[1200px]">
+      <div className="flex flex-col gap-md">
+        <span className={pixelLabel}>FEATURED PROJECTS</span>
+        <h2 id="projects-title" className="font-display text-display-lg-mobile text-text lg:text-display-lg text-balance">
+          Studi Kasus
+        </h2>
       </div>
 
-      <ProjectModal
-        project={activeProject}
-        onClose={() => setActiveProject(null)}
-      />
+      <div className="flex flex-wrap justify-between items-center gap-md mt-xl pt-lg border-border border-t">
+        <div role="group" aria-label="Filter proyek berdasarkan kategori" className="flex flex-wrap items-center gap-sm">
+          {filters.map((item) => {
+            const isActive = filter === item.id;
+            return (
+              <button key={item.id} type="button" aria-pressed={isActive} onClick={() => setFilter(item.id)} className={`${filterBase} ${isActive ? filterActive : filterIdle}`}>
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+        <span role="status" className="font-title text-pixel-label text-muted">
+          Menampilkan {visible.length} proyek
+        </span>
+      </div>
+
+      <div className="items-stretch gap-lg grid grid-cols-1 md:grid-cols-2 mt-lg">
+        {visible.map((project) => (
+          <article key={project.id} className={cardClass}>
+            <div className="bg-bg border-border border-b aspect-[420/260] overflow-hidden">
+              <ProjectArt id={project.id} />
+            </div>
+
+            <div className="flex flex-col flex-1 gap-md p-lg">
+              <header className="flex flex-col gap-xs">
+                <div className="flex justify-between items-center gap-sm">
+                  <span className="font-title text-pixel-label text-primary">{project.category}</span>
+                  <span className="shrink-0 whitespace-nowrap font-title text-pixel-label text-muted">{project.index}</span>
+                </div>
+                <h3 className="font-headline text-headline-md text-text">{project.title}</h3>
+                <p className="font-body text-body-sm text-primary-soft">{project.tagline}</p>
+                <p className="font-body text-body-sm text-muted text-pretty">{project.summary}</p>
+              </header>
+
+              <ul className="flex flex-wrap gap-sm mt-auto" aria-label={`Teknologi ${project.title}`}>
+                {project.stack.map((item) => (
+                  <li key={item} className={tagClass}>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              <footer className="flex flex-wrap justify-between items-center gap-x-md gap-y-xs pt-md border-border border-t">
+                <button
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-label={`Lihat detail proyek ${project.title}`}
+                  onClick={() => setActiveProject(project)}
+                  className="inline-flex after:absolute after:inset-0 items-center gap-xs rounded-sm focus-visible:outline-none font-body text-body-sm text-primary whitespace-nowrap hover:text-primary-soft after:content-['']">
+                  <span>Detail proyek</span>
+                  <ArrowRight size={16} aria-hidden="true" />
+                </button>
+                <span className="font-title text-pixel-label text-muted whitespace-nowrap">STUDI KASUS</span>
+              </footer>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <ProjectModal project={activeProject} onClose={() => setActiveProject(null)} />
     </section>
-  )
+  );
 }
