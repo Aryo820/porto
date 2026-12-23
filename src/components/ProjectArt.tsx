@@ -5,6 +5,7 @@ const svgProps = {
   className:
     'block h-full w-full [transition:scale_0.2s_ease-out] group-hover:scale-[1.02]',
   viewBox: '0 0 420 260',
+  preserveAspectRatio: 'xMidYMid slice',
   shapeRendering: 'crispEdges',
   'aria-hidden': true,
   focusable: false,
