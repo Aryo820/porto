@@ -21,7 +21,7 @@ export function Hero({ theme }: { theme: Theme }) {
             Dari masalah nyata, jadi <span className="text-primary">aplikasi yang berguna.</span>
           </h1>
 
-          <p className="max-w-[36rem] font-body text-body-lg text-muted text-justify">
+          <p className="max-w-[36rem] font-body text-body-lg text-muted text-pretty">
             Lulusan S1 Sistem Informasi yang mengembangkan aplikasi web dan mobile dengan Flutter, Firebase, PHP, dan MySQL. Saya suka mengubah alur yang rumit menjadi antarmuka yang jelas dan berguna.
           </p>
 
