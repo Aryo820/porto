@@ -10,7 +10,6 @@ export type ProjectId = "jagadosis" | "examseal" | "attendio" | "weblaundry";
 
 export type Project = {
   id: ProjectId;
-  index: string;
   title: string;
   tagline: string;
   category: string;
@@ -26,10 +25,9 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "jagadosis",
-    index: "01",
     title: "JagaDosis",
     tagline: "Pengingat jadwal minum obat",
-    category: "Aplikasi mobile",
+    category: "Mobile",
     track: "mobile",
     stack: ["Flutter", "Firebase", "Local Notification"],
     summary: "Aplikasi pengingat obat dengan jadwal otomatis, riwayat konsumsi, dan pemantauan kepatuhan.",
@@ -41,10 +39,9 @@ export const projects: Project[] = [
   },
   {
     id: "examseal",
-    index: "02",
     title: "ExamSeal",
     tagline: "Pengawasan ujian digital",
-    category: "Aplikasi mobile",
+    category: "Mobile",
     track: "mobile",
     stack: ["Flutter", "Firebase", "QR Code Scanner"],
     summary: "Aplikasi pengawasan ujian digital dengan sesi berbasis QR Code dan pencatatan aktivitas.",
@@ -62,10 +59,9 @@ export const projects: Project[] = [
   },
   {
     id: "attendio",
-    index: "03",
     title: "Attendio",
     tagline: "Absensi peserta pelatihan",
-    category: "Aplikasi mobile",
+    category: "Mobile",
     track: "mobile",
     stack: ["Flutter", "Firebase", "Geolocation"],
     summary: "Absensi peserta pelatihan dengan verifikasi lokasi, pengajuan izin, dan statistik kehadiran.",
@@ -77,10 +73,9 @@ export const projects: Project[] = [
   },
   {
     id: "weblaundry",
-    index: "04",
     title: "Web Laundry",
     tagline: "Manajemen operasional laundry",
-    category: "Aplikasi web",
+    category: "Web",
     track: "web",
     stack: ["PHP", "MySQL"],
     summary: "Aplikasi manajemen laundry untuk pelanggan, pesanan, pembayaran, hingga laporan transaksi.",
@@ -126,7 +121,6 @@ export const skillGroups: SkillGroup[] = [
         name: "Flutter",
         note: "Dipakai untuk membangun JagaDosis, ExamSeal, dan Attendio sebagai aplikasi mobile cross-platform.",
       },
-
       {
         name: "Local Notification",
         note: "Mengirim pengingat jadwal minum obat otomatis di JagaDosis.",

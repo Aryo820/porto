@@ -52,9 +52,6 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         <div className={modalSurfaceClass}>
           <header className="flex shrink-0 items-center justify-between gap-md border-b border-border bg-surface-raised py-sm pr-sm pl-lg max-[600px]:pr-sm max-[600px]:pl-md">
             <p className="flex min-w-0 flex-wrap items-center gap-sm font-title text-pixel-label text-muted">
-              <span className="inline-flex items-center rounded-sm border border-border bg-bg px-sm py-xs font-title text-pixel-label text-primary">
-                {project.index}
-              </span>
               <span className="text-text">STUDI KASUS</span>
               <span aria-hidden="true">/</span>
               <span className="text-primary">{project.category}</span>

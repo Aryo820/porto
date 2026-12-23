@@ -47,7 +47,7 @@ export function Projects() {
             );
           })}
         </div>
-        <span role="status" className="font-title text-pixel-label text-muted">
+        <span role="status" className="font-title text-muted text-pixel-label">
           Menampilkan {visible.length} proyek
         </span>
       </div>
@@ -63,7 +63,6 @@ export function Projects() {
               <header className="flex flex-col gap-xs">
                 <div className="flex justify-between items-center gap-sm">
                   <span className="font-title text-pixel-label text-primary">{project.category}</span>
-                  <span className="shrink-0 whitespace-nowrap font-title text-pixel-label text-muted">{project.index}</span>
                 </div>
                 <h3 className="font-headline text-headline-md text-text">{project.title}</h3>
                 <p className="font-body text-body-sm text-primary-soft">{project.tagline}</p>
@@ -78,17 +77,16 @@ export function Projects() {
                 ))}
               </ul>
 
-              <footer className="flex flex-wrap justify-between items-center gap-x-md gap-y-xs pt-md border-border border-t">
+              <footer className="flex flex-wrap items-center gap-x-md gap-y-xs pt-md border-border border-t">
                 <button
                   type="button"
                   aria-haspopup="dialog"
                   aria-label={`Lihat detail proyek ${project.title}`}
                   onClick={() => setActiveProject(project)}
-                  className="inline-flex after:absolute after:inset-0 items-center gap-xs rounded-sm focus-visible:outline-none font-body text-body-sm text-primary whitespace-nowrap hover:text-primary-soft after:content-['']">
+                  className="inline-flex after:absolute after:inset-0 items-center gap-xs rounded-sm focus-visible:outline-none font-body text-body-sm text-primary hover:text-primary-soft after:content-[''] whitespace-nowrap">
                   <span>Detail proyek</span>
                   <ArrowRight size={16} aria-hidden="true" />
                 </button>
-                <span className="font-title text-pixel-label text-muted whitespace-nowrap">STUDI KASUS</span>
               </footer>
             </div>
           </article>
