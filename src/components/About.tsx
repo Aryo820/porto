@@ -47,7 +47,7 @@ export function About() {
             Aryo Putranto Pramudityas
           </h2>
           <p className="font-title text-pixel-label text-primary">Web &amp; Mobile Developer</p>
-          <p className="max-w-[36rem] font-body text-body-lg text-muted text-pretty">
+          <p className="max-w-[36rem] font-body text-body-lg text-muted text-justify">
             Lulusan S1 Sistem Informasi yang memiliki minat dalam pengembangan aplikasi web dan mobile. Terbiasa mengimplementasikan fitur aplikasi, mengelola data, serta mengintegrasikan layanan untuk mendukung kebutuhan pengguna.
           </p>
 
@@ -112,7 +112,7 @@ export function About() {
             <div className="flex flex-col gap-xs md:col-span-9">
               <h4 className="font-headline text-headline-md text-text">Analis Teknologi Pembelajaran — BPK</h4>
               <p className="font-title text-muted text-pixel-label">Badan Pemeriksa Keuangan</p>
-              <p className="mt-xs font-body text-body-sm text-muted text-pretty">
+              <p className="mt-xs font-body text-body-sm text-muted text-justify">
                 Memproduksi 50+ konten foto dan video profesional untuk kebutuhan profil dan dokumentasi BPK. Mengedit footage di Divisi Teknologi Pembelajaran menggunakan Adobe Premiere Pro — pemotongan klip, transisi, color grading, dan
                 sinkronisasi audio — serta berkolaborasi dengan tim menjaga standar dan identitas institusi.
               </p>
