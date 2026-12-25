@@ -20,6 +20,7 @@ export type Project = {
   problem: string;
   solution: string;
   features: string[];
+  playStoreUrl?: string;
 };
 
 export const projects: Project[] = [
@@ -56,6 +57,7 @@ export const projects: Project[] = [
     problem: "Pengguna sering lupa jadwal minum obat dan sulit memantau kepatuhan pengobatan secara konsisten.",
     solution: "JagaDosis mengirim pengingat otomatis, mencatat riwayat konsumsi, dan menyimpan data di cloud agar jadwal mudah dipantau.",
     features: ["Pengingat jadwal minum obat otomatis", "Pencatatan riwayat konsumsi obat", "Pemantauan kepatuhan terhadap jadwal pengobatan", "Sistem akun pengguna", "Penyimpanan data berbasis cloud"],
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.yoo.jagadosis&hl=id",
   },
   {
     id: "attendio",

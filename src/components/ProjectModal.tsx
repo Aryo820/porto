@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { MouseEvent, Ref, UIEvent } from "react";
-import { ArrowLeft, ChevronLeft, ChevronRight, CircleAlert, Lightbulb, Mail, Wrench, X } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, CircleAlert, Lightbulb, Mail, Wrench, X } from "lucide-react";
 import type { Project } from "../data/portfolio";
 import { projectAssets } from "../lib/projectMedia";
 import type { ProjectAsset, ProjectPreviewImage } from "../lib/projectMedia";
 import { buttonClass, tagClass } from "../lib/ui";
+import { GooglePlayIcon } from "./GooglePlayIcon";
 
 type ProjectModalProps = {
   project: Project | null;
@@ -311,13 +312,27 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             <ProjectHero project={project} asset={asset} artRef={heroArtRef} />
 
             <div className="mx-auto w-full max-w-[920px] px-5 sm:px-xl pb-2xl">
-              <button
-                type="button"
-                onClick={onClose}
-                className="mt-lg inline-flex min-h-11 items-center gap-sm font-body text-body-sm text-muted transition-colors duration-[180ms] hover:text-primary">
-                <ArrowLeft size={16} aria-hidden="true" />
-                Semua proyek
-              </button>
+              <div className="flex flex-wrap justify-between items-center gap-sm mt-lg">
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="inline-flex min-h-11 items-center gap-sm font-body text-body-sm text-muted transition-colors duration-[180ms] hover:text-primary">
+                  <ArrowLeft size={16} aria-hidden="true" />
+                  Semua proyek
+                </button>
+                {project.playStoreUrl && (
+                  <a
+                    className={buttonClass({ variant: "secondary", size: "modal" })}
+                    href={project.playStoreUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Buka ${project.title} di Google Play Store`}>
+                    <GooglePlayIcon size={16} />
+                    Lihat di Play Store
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                )}
+              </div>
 
               <div className="max-w-[70ch]">
                 <p className="font-title text-pixel-label text-primary">{project.tagline}</p>
