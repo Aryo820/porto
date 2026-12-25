@@ -14,7 +14,7 @@ export function Hero({ theme }: { theme: Theme }) {
         <div className="flex flex-col items-start gap-lg lg:col-span-7">
           <span className="inline-flex items-center gap-sm bg-surface px-md py-xs border border-primary rounded-sm text-primary">
             <span className="inline-block bg-primary size-2 animate-pixel-blink" aria-hidden="true" />
-            <span className="font-title text-pixel-label">TERBUKA UNTUK PELUANG</span>
+            <span className="font-title text-pixel-label">Always learning, always building.</span>
           </span>
 
           <h1 id="hero-title" className="font-display text-display-lg-mobile text-text lg:text-display-lg text-balance">

@@ -102,7 +102,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
           <span className="font-title text-pixel-label lg:whitespace-nowrap">YowsDev</span>
         </a>
 
-        <nav aria-label="Navigasi utama" className="hidden lg:flex items-center gap-md">
+        <nav aria-label="Navigasi utama" className="hidden lg:flex items-center gap-lg">
           {navLinks.map((link) => {
             const isActive = active === link.id;
             return (
