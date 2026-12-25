@@ -3,8 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#F4F6F0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0B1514" />
+    <script>
+      try {
+        const theme = localStorage.getItem('yowsdev-theme') === 'light' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.content = theme === 'light' ? '#F4EDE1' : '#0B1514';
+      } catch (error) {}
+    </script>
     <title>Aryo Putranto Pramudityas, Web &amp; Mobile Developer</title>
     <meta
       name="description"
@@ -19,7 +27,7 @@
     />
     <meta
       property="og:description"
-      content="Dari masalah nyata, jadi aplikasi berguna. Lihat proyek JagaDosis, ExamSeal, Attendio, dan Web Laundry."
+      content="Dari masalah nyata, jadi aplikasi berguna. Lihat proyek JagaDosis, ExamSeal, Attendio, dan Laundrix."
     />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
