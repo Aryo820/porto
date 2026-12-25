@@ -18,7 +18,7 @@ export function Contact() {
     const email = String(data.get("email") ?? "").trim();
     const message = String(data.get("message") ?? "").trim();
 
-    const subject = `Pesan dari portofolio — ${name}`;
+    const subject = `Pesan dari portofolio: ${name}`;
     const body = `Halo Aryo,\n\n${message}\n\nSalam,\n${name}\n${email}`;
     const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 

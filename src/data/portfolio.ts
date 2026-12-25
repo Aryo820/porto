@@ -6,7 +6,7 @@ export const navLinks = [
   { id: "kontak", label: "Kontak" },
 ] as const;
 
-export type ProjectId = "jagadosis" | "examseal" | "attendio" | "weblaundry";
+export type ProjectId = "jagadosis" | "examseal" | "attendio" | "laundrix";
 
 export type Project = {
   id: ProjectId;
@@ -72,17 +72,17 @@ export const projects: Project[] = [
     features: ["Pendaftaran dan login peserta", "Absensi masuk dan keluar dengan verifikasi lokasi", "Pengajuan izin", "Riwayat dan statistik kehadiran", "Pengelolaan profil dan informasi pelatihan"],
   },
   {
-    id: "weblaundry",
-    title: "Web Laundry",
+    id: "laundrix",
+    title: "Laundrix",
     tagline: "Manajemen operasional laundry",
     category: "Web",
     track: "web",
     stack: ["PHP", "MySQL"],
     summary: "Aplikasi manajemen laundry untuk pelanggan, pesanan, pembayaran, hingga laporan transaksi.",
     overview:
-      "Web Laundry membantu pengelolaan operasional usaha laundry, mulai dari pendataan pelanggan, pengelolaan layanan, pencatatan pesanan, hingga proses pembayaran. Pemilik usaha dapat memantau status cucian, mencetak struk, melihat laporan transaksi, dan mengatur hak akses pengguna sesuai peran.",
+      "Laundrix membantu pengelolaan operasional usaha laundry, mulai dari pendataan pelanggan, pengelolaan layanan, pencatatan pesanan, hingga proses pembayaran. Pemilik usaha dapat memantau status cucian, mencetak struk, melihat laporan transaksi, dan mengatur hak akses pengguna sesuai peran.",
     problem: "Pesanan, pembayaran, dan status cucian yang dicatat manual menyulitkan pemilik memantau operasional laundry.",
-    solution: "Web Laundry menyatukan data pelanggan, layanan, pesanan, dan pembayaran, lengkap dengan struk, laporan transaksi, dan hak akses per peran.",
+    solution: "Laundrix menyatukan data pelanggan, layanan, pesanan, dan pembayaran, lengkap dengan struk, laporan transaksi, dan hak akses per peran.",
     features: ["Pendataan pelanggan dan layanan", "Pencatatan pesanan dan pembayaran", "Pemantauan status cucian", "Pencetakan struk", "Laporan transaksi", "Hak akses pengguna berdasarkan peran"],
   },
 ];
@@ -155,7 +155,7 @@ export const skillGroups: SkillGroup[] = [
       },
       {
         name: "PHP",
-        note: "Mengelola logika server, data pesanan, dan laporan transaksi di Web Laundry.",
+        note: "Mengelola logika server, data pesanan, dan laporan transaksi di Laundrix.",
       },
       {
         name: "REST API",
@@ -171,7 +171,7 @@ export const skillGroups: SkillGroup[] = [
     items: [
       {
         name: "MySQL",
-        note: "Menyimpan data pelanggan, layanan, pesanan, dan pembayaran di Web Laundry.",
+        note: "Menyimpan data pelanggan, layanan, pesanan, dan pembayaran di Laundrix.",
       },
       {
         name: "Firebase",

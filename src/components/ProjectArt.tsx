@@ -412,7 +412,7 @@ function AttendioArt() {
   )
 }
 
-function WebLaundryArt() {
+function LaundrixArt() {
   const rows = [
     { y: 96, status: 'var(--art-primary)' },
     { y: 120, status: 'var(--art-highlight)' },
@@ -521,7 +521,7 @@ const artById: Record<ProjectId, () => ReactNode> = {
   jagadosis: JagaDosisArt,
   examseal: ExamSealArt,
   attendio: AttendioArt,
-  weblaundry: WebLaundryArt,
+  laundrix: LaundrixArt,
 }
 
 export function ProjectArt({ id }: { id: ProjectId }) {

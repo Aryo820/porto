@@ -4,8 +4,8 @@ Website portofolio pribadi untuk **Aryo Putranto Pramudityas**, Web & Mobile Dev
 
 ## Fitur
 
-- **Workbench interaktif di hero**: tab yang dapat dioperasikan dengan keyboard (`←`, `→`, `Home`, `End`) untuk melihat pratinjau JagaDosis, ExamSeal, Attendio, dan Web Laundry.
-- **Empat studi kasus proyek**: kartu proyek dengan ilustrasi SVG buatan sendiri dan dialog modal native (`<dialog>`) berisi ringkasan, fitur utama, dan teknologi.
+- **Workbench interaktif di hero**: tab yang dapat dioperasikan dengan keyboard (`←`, `→`, `Home`, `End`) untuk melihat pratinjau JagaDosis, ExamSeal, Attendio, dan Laundrix.
+- **Empat studi kasus proyek**: kartu proyek dengan aset logo/tangkapan layar proyek dan dialog modal native (`<dialog>`) bergaya halaman detail: hero visual, ringkasan, Preview perangkat (carousel tiga layar JagaDosis, ExamSeal, dan Attendio), masalah/solusi, dan teknologi.
 - **Tentang & keahlian**: profil singkat, pendidikan, dan kelompok keahlian Mobile, Web, serta Tools & visual.
 - **Pengalaman & sertifikasi**: pengalaman kerja di BPK Jakarta, pendidikan S1 Sistem Informasi, dan empat sertifikasi.
 - **Kontak**: kartu form pesan via `mailto:` (Nama, Email, Pesan) di atas kartu CTA berisi tombol email dan tautan GitHub.
@@ -35,10 +35,10 @@ npm run lint      # ESLint
 public/
   favicon.svg
 src/
-  assets/                            # hero-workspace.jpg, portrait.png, fonts/kongtext.ttf
-  components/                        # Header, Hero, QuickFacts, Projects, About, Skills, Contact, ...
+  assets/                            # ilustrasi, ikon/logo & screenshot proyek (icon/, app/, laundrix.png), fonts
+  components/                        # Header, Hero, QuickFacts, Projects, ProjectCover, ProjectModal, ...
   data/portfolio.ts                  # sumber konten terstruktur
-  lib/ui.ts                          # helper kelas bersama
+  lib/ui.ts, lib/projectMedia.ts     # helper kelas bersama & peta aset proyek
   styles/tailwind.css                # token @theme, keyframes, base layer
   App.tsx
   main.tsx
@@ -48,4 +48,4 @@ index.html
 
 ## Catatan konten
 
-Data proyek, pengalaman, dan sertifikasi bersumber dari CV Aryo Putranto Pramudityas. Ilustrasi antarmuka di hero dan kartu proyek merupakan mockup dekoratif, bukan tangkapan layar aplikasi sebenarnya. Alasan keputusan visual (palet, tipografi, tekstur, ikon, elevasi, radius) tercatat di `DESIGN.md`.
+Data proyek, pengalaman, dan sertifikasi bersumber dari CV Aryo Putranto Pramudityas. Ilustrasi antarmuka di hero merupakan mockup dekoratif; proyek memakai aset asli dari pemilik proyek: logo ExamSeal, JagaDosis, dan Attendio (`src/assets/icon/`), tangkapan layar login Laundrix (`src/assets/laundrix.png`), serta tiga tangkapan layar aplikasi JagaDosis, ExamSeal, dan Attendio (`src/assets/app/`) untuk carousel Preview. Alasan keputusan visual (palet, tipografi, tekstur, ikon, elevasi, radius) tercatat di `DESIGN.md`.

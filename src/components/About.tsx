@@ -7,25 +7,22 @@ import { buttonClass, container, pixelLabel } from "../lib/ui";
 
 const principles = [
   {
-    index: "01",
     tag: "KEJELASAN",
     tone: "text-primary",
-    title: "Alur yang mudah dipahami",
-    body: "Struktur data dan antarmuka yang jelas, semantik, dan tidak membingungkan pengguna.",
+    title: "Membuat hal rumit jadi lebih mudah",
+    body: "Saya suka membuat aplikasi yang mudah dipahami dan nyaman digunakan. Pengguna seharusnya bisa tahu apa yang perlu dilakukan tanpa harus menebak-nebak.",
   },
   {
-    index: "02",
-    tag: "KERAJINAN",
+    tag: "KETELITIAN",
     tone: "text-secondary",
-    title: "Dari antarmuka ke database",
-    body: "Menggarap tampilan, logika, dan penyimpanan data agar bekerja sebagai satu sistem yang utuh.",
+    title: "Tidak berhenti di tampilan",
+    body: "Bagi saya, aplikasi yang baik bukan cuma soal tampilan. Logika dan data di belakangnya juga harus berjalan dengan baik dan saling terhubung.",
   },
   {
-    index: "03",
     tag: "RASA INGIN TAHU",
     tone: "text-highlight",
-    title: "Terus belajar lewat proyek",
-    body: "Membangun aplikasi nyata, menerima masukan, dan memperbaiki produk sedikit demi sedikit.",
+    title: "Belajar dengan terus mencoba",
+    body: "Saya senang mencoba hal baru lewat proyek nyata. Dari setiap proses, selalu ada hal yang bisa dipelajari dan diperbaiki.",
   },
 ] as const;
 
@@ -95,9 +92,9 @@ export function About({ theme }: { theme: Theme }) {
 
         <div className="items-stretch gap-lg grid grid-cols-1 md:grid-cols-3 mt-xl">
           {principles.map((principle) => (
-            <article key={principle.index} className="flex flex-col gap-md bg-surface-raised p-lg border border-border rounded-md h-full">
+            <article key={principle.tag} className="flex flex-col gap-md bg-surface-raised p-lg border border-border rounded-md h-full">
               <span className={`font-title text-pixel-label ${principle.tone}`}>
-                {principle.index} / {principle.tag}
+                {principle.tag}
               </span>
               <h4 className="font-headline text-headline-md text-text">{principle.title}</h4>
               <p className="font-body text-body-md text-muted text-pretty">{principle.body}</p>
@@ -119,11 +116,11 @@ export function About({ theme }: { theme: Theme }) {
               Jakarta · 2023
             </span>
             <div className="flex flex-col gap-xs md:col-span-9">
-              <h4 className="font-headline text-headline-md text-text">Analis Teknologi Pembelajaran — BPK</h4>
+              <h4 className="font-headline text-headline-md text-text">Analis Teknologi Pembelajaran · BPK</h4>
               <p className="font-title text-muted text-pixel-label">Badan Pemeriksa Keuangan</p>
               <p className="mt-xs font-body text-body-sm text-muted text-pretty">
-                Memproduksi 50+ konten foto dan video profesional untuk kebutuhan profil dan dokumentasi BPK. Mengedit footage di Divisi Teknologi Pembelajaran menggunakan Adobe Premiere Pro — pemotongan klip, transisi, color grading, dan
-                sinkronisasi audio — serta berkolaborasi dengan tim menjaga standar dan identitas institusi.
+                Memproduksi 50+ konten foto dan video profesional untuk kebutuhan profil dan dokumentasi BPK. Mengedit footage di Divisi Teknologi Pembelajaran menggunakan Adobe Premiere Pro untuk pemotongan klip, transisi, color grading, dan
+                sinkronisasi audio, serta berkolaborasi dengan tim menjaga standar dan identitas institusi.
               </p>
             </div>
           </div>

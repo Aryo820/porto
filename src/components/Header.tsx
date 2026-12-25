@@ -96,7 +96,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
       <div className="flex justify-between items-center gap-md max-[359px]:gap-sm mx-auto px-5 max-[359px]:px-md sm:px-lg max-w-[1200px] h-[72px]">
         <a
           href="#beranda"
-          aria-label="MY DIGITAL WORLD — kembali ke beranda"
+          aria-label="MY DIGITAL WORLD, kembali ke beranda"
           onClick={closeMenu}
           className="inline-flex items-center gap-sm px-xs max-[359px]:px-0 py-xs rounded-sm min-h-11 text-text hover:text-primary transition-colors duration-[180ms]">
           <span className="font-title text-pixel-label lg:whitespace-nowrap">YowsDev</span>

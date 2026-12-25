@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "../data/portfolio";
 import type { Project } from "../data/portfolio";
-import { ProjectArt } from "./ProjectArt";
+import { ProjectCover } from "./ProjectCover";
 import { ProjectModal } from "./ProjectModal";
 import { pixelLabel, tagClass } from "../lib/ui";
 
@@ -47,41 +47,33 @@ export function Projects() {
             );
           })}
         </div>
-        <span role="status" className="font-title text-muted text-pixel-label">
-          Menampilkan {visible.length} proyek
-        </span>
       </div>
 
       <div className="items-stretch gap-xl grid grid-cols-1 md:grid-cols-2 mt-xl">
         {visible.map((project) => (
           <article key={project.id} className={cardClass}>
             <div className="flex justify-center items-center bg-bg p-lg border-border border-b aspect-[4/3] overflow-hidden">
-              <div className="rounded-sm border border-border w-full aspect-[420/260] overflow-hidden">
-                <ProjectArt id={project.id} />
+              <div className="border border-border rounded-sm w-full aspect-[420/260] overflow-hidden">
+                <ProjectCover id={project.id} />
               </div>
             </div>
 
             <div className="flex flex-col flex-1 gap-md p-lg sm:p-xl">
               <div className="flex justify-between items-center gap-sm">
-                <span
-                  className={`inline-flex items-center rounded-full px-md py-xs font-title text-pixel-label text-on-primary ${
-                    project.track === "mobile" ? "bg-primary" : "bg-secondary"
-                  }`}>
-                  {project.category}
-                </span>
+                <span className={`inline-flex items-center rounded-full px-md py-xs font-title text-pixel-label text-on-primary ${project.track === "mobile" ? "bg-primary" : "bg-secondary"}`}>{project.category}</span>
                 <button
                   type="button"
                   aria-haspopup="dialog"
                   aria-label={`Lihat detail proyek ${project.title}`}
                   onClick={() => setActiveProject(project)}
-                  className="inline-flex justify-center items-center bg-surface rounded-full border border-border size-10 text-muted transition-colors duration-[180ms] after:absolute after:inset-0 after:content-[''] hover:border-primary hover:text-primary focus-visible:outline-none">
+                  className="inline-flex after:absolute after:inset-0 justify-center items-center bg-surface border border-border hover:border-primary rounded-full focus-visible:outline-none size-10 text-muted hover:text-primary after:content-[''] transition-colors duration-[180ms]">
                   <ArrowUpRight size={18} aria-hidden="true" />
                 </button>
               </div>
 
               <header className="flex flex-col gap-xs">
                 <h3 className="font-headline text-headline-md text-text">{project.title}</h3>
-                <p className="font-body text-body-sm text-muted text-pretty line-clamp-2">{project.summary}</p>
+                <p className="font-body text-body-sm text-muted line-clamp-2 text-pretty">{project.summary}</p>
               </header>
 
               <ul className="flex flex-wrap gap-sm mt-auto pt-sm" aria-label={`Teknologi ${project.title}`}>
