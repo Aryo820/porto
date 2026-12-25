@@ -58,14 +58,12 @@ export function Projects() {
           <article key={project.id} className={cardClass}>
             <div className="relative flex justify-center items-center bg-bg p-lg border-border border-b aspect-[4/3] overflow-hidden">
               <div className="border border-border rounded-sm w-full aspect-[420/260] overflow-hidden">
-                <div className="w-full h-full transition-[filter,opacity,scale] duration-300 ease-out group-hover:scale-[1.04] group-hover:opacity-60 group-hover:blur-[7px] group-focus-within:scale-[1.04] group-focus-within:opacity-60 group-focus-within:blur-[7px]">
+                <div className="group-focus-within:opacity-60 group-hover:opacity-60 group-focus-within:blur-[7px] group-hover:blur-[7px] w-full h-full group-focus-within:scale-[1.04] group-hover:scale-[1.04] transition-[filter,opacity,scale] duration-300 ease-out">
                   <ProjectCover id={project.id} />
                 </div>
               </div>
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 flex justify-center items-center opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 group-focus-within:opacity-100">
-                <span className="inline-flex justify-center items-center gap-sm bg-primary shadow-[4px_4px_0_0_var(--art-border)] px-lg rounded-full min-h-11 py-3 font-body text-label-lg text-on-primary translate-y-1 scale-95 transition-[translate,scale] duration-200 ease-out group-hover:translate-y-0 group-hover:scale-100 group-focus-within:translate-y-0 group-focus-within:scale-100">
+              <div aria-hidden="true" className="absolute inset-0 flex justify-center items-center opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 transition-opacity duration-200 ease-out pointer-events-none">
+                <span className="inline-flex justify-center items-center gap-sm bg-primary shadow-[4px_4px_0_0_var(--art-border)] px-lg py-3 rounded-full min-h-11 font-body text-label-lg text-on-primary scale-95 group-focus-within:scale-100 group-hover:scale-100 transition-[translate,scale] translate-y-1 group-focus-within:translate-y-0 group-hover:translate-y-0 duration-200 ease-out">
                   Lihat Detail
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </span>
@@ -76,26 +74,20 @@ export function Projects() {
               <div className="flex justify-between items-center gap-sm">
                 <span className={`inline-flex items-center rounded-full px-md py-xs font-title text-pixel-label text-on-primary ${project.track === "mobile" ? "bg-primary" : "bg-secondary"}`}>{project.category}</span>
                 {project.playStoreUrl && (
-                  <a
-                    href={project.playStoreUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`Buka ${project.title} di Google Play Store`}
-                    title="Lihat di Google Play Store"
-                    className={cardIconLinkClass}>
+                  <a href={project.playStoreUrl} target="_blank" rel="noreferrer" aria-label={`Buka ${project.title} di Google Play Store`} title="Lihat di Google Play Store" className={cardIconLinkClass}>
                     <GooglePlayIcon size={18} />
                   </a>
                 )}
               </div>
 
               <header className="flex flex-col gap-xs">
-                <h3 className="font-headline text-headline-md text-text transition-colors duration-[180ms] group-hover:text-primary group-focus-within:text-primary">
+                <h3 className="font-headline text-headline-md text-text group-focus-within:text-primary group-hover:text-primary transition-colors duration-[180ms]">
                   <button
                     type="button"
                     aria-haspopup="dialog"
                     aria-label={`Lihat detail proyek ${project.title}`}
                     onClick={() => setActiveProject(project)}
-                    className="text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
+                    className="after:absolute after:inset-0 focus-visible:outline-none text-left after:content-['']">
                     {project.title}
                   </button>
                 </h3>
